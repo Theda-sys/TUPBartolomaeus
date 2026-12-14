@@ -5,71 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Theda Bartolomaeus – Portfolio</title>
   <meta name="description" content="CV, publications, and science communication by Dr. Theda U. P. Bartolomaeus." />
-  <meta name="theme-color" content="#F6EEEA">
+  <meta name="theme-color" content="#f2f2f2">
   <style>
     :root{
-      --bg:#F6EEEA; --cream:#EBDDC8; --mauve:#C9A9A6; --coral:#D9917A;
-      --ochre:#D9A05B; --teal:#4F9A94; --teal-dark:#2F6F6A;
-      --text:#2F2521; --muted:#51463F;
-      --glass:rgba(255,248,244,.62);
-      --border:rgba(59,47,42,.18);
-      --radius:20px; --shadow:0 8px 28px rgba(59,47,42,.14); --max:1040px;
+      --bg:#f2f2f2; --ink:#111111; --muted:#444444;
+      --glass:rgba(255,255,255,.62);
+      --border:rgba(0,0,0,.22);
+      --radius:20px; --shadow:0 8px 28px rgba(0,0,0,.18); --max:1040px;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth; background:var(--bg)}
-    body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif; color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; background:transparent}
+    body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif; color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; background:transparent}
 
-    body::before{content:""; position:fixed; inset:0; z-index:-2; background:url('assets/hintergrund.jpg') center/cover no-repeat}
-    body::after{content:""; position:fixed; inset:0; z-index:-1; background:rgba(246,238,234,.30)}
+    body::before{content:""; position:fixed; inset:0; z-index:-2; background:url('assets/hintergrund.jpg') center/cover no-repeat; filter:grayscale(1) contrast(1.05)}
+    body::after{content:""; position:fixed; inset:0; z-index:-1; background:rgba(255,255,255,.28)}
 
-    a{color:var(--teal-dark); font-weight:600; text-decoration:none}
-    a:hover{text-decoration:underline}
-    a:focus-visible,.btn:focus-visible{outline:3px dashed var(--coral); outline-offset:3px}
+    a{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:3px}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible,.btn:focus-visible{outline:3px dashed var(--ink); outline-offset:3px}
     .container{max-width:var(--max); margin:0 auto; padding:0 20px}
 
-    header{position:sticky; top:0; z-index:20; background:rgba(246,238,234,.78); border-bottom:1px solid var(--border); backdrop-filter:blur(10px) saturate(140%)}
+    header{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.78); border-bottom:1px solid var(--border); backdrop-filter:blur(10px)}
     .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:12px; flex-wrap:wrap}
     .brand{font-weight:700}
     .brand small{display:block; color:var(--muted); font-weight:400; font-size:.85rem}
-    .menu a{margin-left:4px; padding:8px 12px; border-radius:12px; color:var(--text); font-weight:500}
-    .menu a:hover{background:rgba(235,221,200,.8); text-decoration:none}
+    .menu a{margin-left:4px; padding:8px 12px; border-radius:12px; color:var(--ink); font-weight:500; text-decoration:none}
+    .menu a:hover{background:rgba(0,0,0,.08)}
 
-    /* every block: same width, same glass look */
-    .block{background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:24px; width:100%}
+    .block{background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:24px; width:100%; border-top:5px solid var(--ink)}
     .block h3{margin:0 0 6px}
     .block p{margin:0 0 12px}
     .block p:last-child{margin-bottom:0}
 
     .stack{display:grid; gap:22px}
-    .row-2{display:grid; gap:22px; grid-template-columns:repeat(2,1fr)}
     .row-3{display:grid; gap:22px; grid-template-columns:repeat(3,1fr)}
-    .accent-coral{border-top:5px solid var(--coral)}
-    .accent-ochre{border-top:5px solid var(--ochre)}
-    .accent-teal{border-top:5px solid var(--teal)}
-    .accent-mauve{border-top:5px solid var(--mauve)}
 
     .hero{padding:56px 0 8px}
-    .badge{display:inline-block; background:var(--coral); color:var(--text); padding:6px 14px; border-radius:999px; font-size:.9rem; font-weight:600}
+    .badge{display:inline-block; background:var(--ink); color:#fff; padding:6px 14px; border-radius:999px; font-size:.9rem; font-weight:600}
     h1{font-size:clamp(1.9rem,2.8vw,2.8rem); line-height:1.15; margin:14px 0}
     .cta{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
-    .btn{display:inline-flex; padding:11px 18px; border-radius:14px; border:1px solid var(--border); background:var(--coral); color:var(--text); font-weight:600; transition:transform .15s}
-    .btn:hover{transform:translateY(-1px); text-decoration:none; background:var(--ochre)}
-    .btn.alt{background:rgba(246,238,234,.8); color:var(--teal-dark)}
+    .btn{display:inline-flex; padding:11px 18px; border-radius:14px; border:1px solid var(--ink); background:var(--ink); color:#fff; font-weight:600; text-decoration:none; transition:transform .15s}
+    .btn:hover{transform:translateY(-1px); background:#333}
+    .btn.alt{background:transparent; color:var(--ink)}
+    .btn.alt:hover{background:rgba(0,0,0,.08)}
 
     .section{padding:34px 0 6px}
-    h2{display:inline-block; font-size:1.55rem; margin:0 0 14px; padding:4px 14px; background:rgba(246,238,234,.8); border-radius:12px; border-bottom:3px solid var(--coral)}
-    .special{display:inline-block; padding:8px 14px; border-radius:12px; background:rgba(235,221,200,.85); color:var(--text); border:1px solid var(--border); font-weight:600}
-    .special:hover{background:var(--mauve); text-decoration:none}
-    .question{font-size:1.2rem; font-weight:600; color:var(--teal-dark)}
-    .date{font-size:.8rem; font-weight:700; color:var(--teal-dark); text-transform:uppercase; letter-spacing:.4px}
+    h2{display:inline-block; font-size:1.55rem; margin:0 0 14px; padding:4px 14px; background:rgba(255,255,255,.8); border-radius:12px; border-bottom:3px solid var(--ink)}
+    .special{display:inline-block; padding:8px 14px; border-radius:12px; background:rgba(255,255,255,.85); color:var(--ink); border:1px solid var(--ink); font-weight:600; text-decoration:none}
+    .special:hover{background:var(--ink); color:#fff}
+    .question{font-size:1.2rem; font-weight:600}
+    .date{font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
     .muted{color:var(--muted)}
 
-    footer{margin-top:44px; border-top:1px solid var(--border); background:rgba(235,221,200,.85); backdrop-filter:blur(8px)}
+    footer{margin-top:44px; border-top:1px solid var(--border); background:rgba(255,255,255,.85); backdrop-filter:blur(8px)}
     .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; padding:28px 0}
     .footer-grid p{margin:6px 0 0}
 
     @media (max-width:900px){
-      .row-2,.row-3,.footer-grid{grid-template-columns:1fr}
+      .row-3,.footer-grid{grid-template-columns:1fr}
       .menu a{margin-left:0}
     }
   </style>
@@ -80,7 +73,7 @@
       <div class="brand">Theda Bartolomaeus<small>Postdoctoral Researcher · Ancient DNA &amp; Microbiomes</small></div>
       <nav class="menu">
         <a href="#about">About me</a>
-        <a href="#cvpub">CV</a>
+        <a href="TUPB_CV.pdf" target="_blank" rel="noopener">CV</a>
         <a href="TUPB_Publication.pdf" target="_blank" rel="noopener">Publications</a>
         <a href="#current">What is going on!</a>
         <a href="#scicomm">Science Communication</a>
@@ -90,13 +83,13 @@
 
   <main class="container">
     <section class="hero">
-      <div class="block accent-coral">
+      <div class="block">
         <span class="badge">Hi, I'm Theda</span>
         <h1>Microbes run the show. I study how they shape ecosystems.</h1>
         <p>I'm a systems biologist, and I work both at the bench and on the computer. In my PhD I looked at the human gut as an ecosystem and learned how bacteria affect health and disease (<a href="https://www.mdc-berlin.de/de/forslund" target="_blank" rel="noopener">Forslund Lab</a>). Now I use ancient and sedimentary DNA to find out what microbial communities looked like in the past, and what that tells us about how ecosystems change.</p>
         <div class="cta">
           <a class="btn" href="TUPB_CV.pdf" target="_blank" rel="noopener">Open CV</a>
-          <a class="btn alt" href="#current">What is going on!</a>
+          <a class="btn alt" href="TUPB_Publication.pdf" target="_blank" rel="noopener">Publications</a>
         </div>
       </div>
     </section>
@@ -104,40 +97,26 @@
     <section id="about" class="section" aria-label="About me">
       <h2>About me</h2>
       <div class="stack">
-        <div class="block accent-teal">
+        <div class="block">
           <p class="question">Are we seeing biology, or just what our methods did to the data?</p>
           <p>I'm a postdoc in the Department of Biosciences at the University of Oslo (dsTrain programme). I keep asking that question while I work.</p>
         </div>
         <div class="row-3">
-          <div class="block accent-mauve">
+          <div class="block">
             <h3>Where I started</h3>
             <p>Human microbiomes, mostly fecal and sputum samples. After that I moved to sediment DNA, because it lets me look at microbial communities from the past.</p>
           </div>
-          <div class="block accent-ochre">
+          <div class="block">
             <h3>What I work on now</h3>
             <p>A former marine basin in northern Norway that is now a freshwater lake. I read bacteria and archaea from sediment cores to see how communities change and where the tipping points are.</p>
           </div>
-          <div class="block accent-teal">
+          <div class="block">
             <h3>How I work</h3>
             <p>Careful cleaning, authentication and contamination controls. DNA damage, mapping quality and coverage tell me if a result holds up. I'm also starting to work on fungi.</p>
           </div>
         </div>
-        <div class="block accent-coral">
+        <div class="block">
           <p><strong>Microbes are my starting point, the ecosystem is the goal.</strong> ☺</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="cvpub" class="section" aria-label="CV and Publications">
-      <h2>CV &amp; Publications</h2>
-      <div class="row-2">
-        <div class="block accent-mauve">
-          <h3>Curriculum Vitae</h3>
-          <a class="special" href="TUPB_CV.pdf" target="_blank" rel="noopener">Open CV</a>
-        </div>
-        <div class="block accent-ochre">
-          <h3>Publication list</h3>
-          <a class="special" href="TUPB_Publication.pdf" target="_blank" rel="noopener">Open publication list</a>
         </div>
       </div>
     </section>
@@ -145,12 +124,12 @@
     <section id="current" class="section" aria-label="What is going on">
       <h2>What is going on!</h2>
       <div class="stack">
-        <div class="block accent-coral">
+        <div class="block">
           <div class="date">December 2026</div>
           <h3>I just resubmitted my first ancient DNA paper!</h3>
           <p>It is back with the journal after revision. I'm now going deeper into ancient DNA and looking at more than just bacteria.</p>
         </div>
-        <div class="block accent-teal">
+        <div class="block">
           <div class="date">Fiction I'm reading</div>
           <h3>Hyperion by Dan Simmons</h3>
           <p>My sci-fi break from the sediment.</p>
@@ -161,17 +140,17 @@
     <section id="scicomm" class="section" aria-label="Science Communication">
       <h2>Science Communication</h2>
       <div class="row-3">
-        <div class="block accent-mauve">
+        <div class="block">
           <h3>Overview / Projects</h3>
           <p>Ecology and evolution belong together. I make visuals and stories to keep microbes in view, because otherwise we are half-blind.</p>
           <a class="special" href="TUPB_PublicOut.pdf" target="_blank" rel="noopener">Open projects</a>
         </div>
-        <div class="block accent-ochre">
+        <div class="block">
           <h3>Biopolis</h3>
           <p>A short sci-fi story set in a microbial city.</p>
           <a class="special" href="biopolis.pdf" target="_blank" rel="noopener">Read story</a>
         </div>
-        <div class="block accent-teal">
+        <div class="block">
           <h3>Podcast</h3>
           <p>Talks about microbes, climate and health.</p>
           <a class="special" href="https://open.spotify.com/show/4weCV7aoTVJZm7pVAA3omm?si=bcf8c184ba5f4f02" target="_blank" rel="noopener">Listen on Spotify</a>
