@@ -8,40 +8,42 @@
   <meta name="theme-color" content="#F6EEEA">
   <style>
     :root{
-      --bg:#F6EEEA;        /* blush white */
-      --cream:#EBDDC8;     /* warm cream */
-      --mauve:#C9A9A6;     /* dusty mauve */
-      --coral:#D9917A;     /* terracotta */
-      --ochre:#D9A05B;     /* amber */
-      --teal:#4F9A94;      /* verdigris (decor) */
-      --teal-dark:#2F6F6A; /* verdigris (text/links) */
-      --text:#3B2F2A;      /* bone brown */
-      --muted:#6B5F58;
-      --border:rgba(59,47,42,.14);
-      --radius:20px;
-      --shadow:0 10px 30px rgba(59,47,42,.12);
-      --max:1040px;
+      --bg:#F6EEEA; --cream:#EBDDC8; --mauve:#C9A9A6; --coral:#D9917A;
+      --ochre:#D9A05B; --teal:#4F9A94; --teal-dark:#2F6F6A;
+      --text:#3B2F2A; --muted:#5F544D;
+      --border:rgba(59,47,42,.16);
+      --radius:20px; --shadow:0 10px 30px rgba(59,47,42,.14); --max:1040px;
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased}
+    html{scroll-behavior:smooth; background:var(--bg)}
+    body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif; color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; background:transparent}
+
+    /* Full-page background (fixed layer; works on iOS too) */
+    body::before{
+      content:""; position:fixed; inset:0; z-index:-2;
+      background:url('assets/hintergrund.jpg') center/cover no-repeat;
+    }
+    body::after{
+      content:""; position:fixed; inset:0; z-index:-1;
+      background:rgba(246,238,234,.84);
+    }
+
     a{color:var(--teal-dark); text-decoration:none}
     a:hover{text-decoration:underline}
     a:focus-visible,.btn:focus-visible{outline:3px dashed var(--coral); outline-offset:3px}
     .container{max-width:var(--max); margin:0 auto; padding:0 20px}
 
-    header{position:sticky; top:0; z-index:20; background:rgba(246,238,234,.85); border-bottom:1px solid var(--border); backdrop-filter:blur(8px) saturate(140%)}
+    header{position:sticky; top:0; z-index:20; background:rgba(246,238,234,.88); border-bottom:1px solid var(--border); backdrop-filter:blur(8px) saturate(140%)}
     .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:12px; flex-wrap:wrap}
     .brand{font-weight:700}
     .brand small{display:block; color:var(--muted); font-weight:400; font-size:.85rem}
-    .menu a{margin-left:6px; padding:8px 12px; border-radius:12px; color:var(--text)}
+    .menu a{margin-left:4px; padding:8px 12px; border-radius:12px; color:var(--text)}
     .menu a:hover{background:var(--cream); text-decoration:none}
 
-    .hero{position:relative; min-height:62vh; display:flex; align-items:center; isolation:isolate}
-    .hero::before{content:""; position:absolute; inset:0; background:url('assets/2cfa4815ed43e171dffa8d734bcd8400.jpg') center/cover no-repeat; z-index:-2}
-    .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(246,238,234,.35), rgba(246,238,234,.92)); z-index:-1}
+    .hero{min-height:56vh; display:flex; align-items:center}
     .hero-inner{padding:64px 0}
-    .hero-panel{background:rgba(246,238,234,.88); border:1px solid var(--border); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); max-width:820px}
+    .panel{background:rgba(255,248,244,.92); border:1px solid var(--border); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+    .hero .panel{max-width:820px}
     .badge{display:inline-block; background:var(--coral); color:var(--text); padding:6px 14px; border-radius:999px; font-size:.9rem; font-weight:600}
     h1{font-size:clamp(1.9rem,2.8vw,3rem); line-height:1.15; margin:14px 0}
     h2{font-size:1.7rem; margin:0 0 16px; padding-bottom:8px; border-bottom:3px solid var(--coral); display:inline-block}
@@ -57,28 +59,30 @@
     .card{background:#fff8f4; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border-top:5px solid var(--mauve)}
     .card:nth-child(3n+2){border-top-color:var(--ochre)}
     .card:nth-child(3n){border-top-color:var(--teal)}
-    .card.wide{grid-column:1 / -1}
     .card-inner{padding:20px}
     .card h3{margin:6px 0}
     .card p{color:var(--muted); margin:0 0 12px}
-    .card .meta{font-size:.85rem; color:var(--teal-dark); font-weight:600; letter-spacing:.3px; text-transform:uppercase}
     .special{display:inline-block; padding:9px 14px; border-radius:12px; background:var(--cream); color:var(--text); border:1px solid var(--border); font-weight:600}
     .special:hover{background:var(--mauve); text-decoration:none}
 
+    .question{font-size:1.25rem; font-weight:600; color:var(--teal-dark); margin:0 0 14px}
+    .about-grid{display:grid; gap:22px; grid-template-columns:repeat(3,1fr); margin-top:18px}
+    .about-grid .card p{margin:0}
+    .closing{margin-top:18px; font-size:1.1rem; font-weight:600}
+
     .news{background:var(--cream); border:1px solid var(--border); border-left:8px solid var(--coral); border-radius:var(--radius); padding:22px; margin-bottom:22px}
+    .news .date{font-size:.85rem; font-weight:600; color:var(--teal-dark); text-transform:uppercase}
     .news h3{margin:4px 0 8px}
+    .news p{margin:0}
     .muted{color:var(--muted)}
     .subhead{margin:28px 0 12px; font-size:1.15rem; color:var(--teal-dark)}
-
-    .moodboard{margin-top:28px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow)}
-    .moodboard img{display:block; width:100%; height:240px; object-fit:cover}
-    .moodboard figcaption{padding:10px 16px; font-size:.85rem; color:var(--muted); background:var(--cream)}
+    .note{background:rgba(255,248,244,.92); display:inline-block; padding:4px 10px; border-radius:10px}
 
     footer{margin-top:56px; border-top:1px solid var(--border); background:var(--cream)}
     .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; padding:32px 0}
 
     @media (max-width:900px){
-      .grid,.grid.cols-2{grid-template-columns:1fr}
+      .grid,.grid.cols-2,.about-grid{grid-template-columns:1fr}
       .footer-grid{grid-template-columns:1fr}
       .menu a{margin-left:0}
     }
@@ -113,6 +117,7 @@
     <div class="container nav" role="navigation" aria-label="Main navigation">
       <div class="brand">Theda Bartolomaeus<small>Postdoctoral Researcher – Ancient DNA &amp; Microbiomes</small></div>
       <nav class="menu">
+        <a href="#about">About me</a>
         <a href="#cvpub">CV</a>
         <a href="TUPB_Publication.pdf" target="_blank" rel="noopener">Publications</a>
         <a href="#current">What is going on!</a>
@@ -124,15 +129,44 @@
   <main>
     <section class="hero">
       <div class="container hero-inner">
-        <div class="hero-panel">
+        <div class="panel">
           <span class="badge">Hi, I'm Theda</span>
           <h1>Microbes run the show — I study how they shape ecosystems.</h1>
-          <p class="lede">I am a full‑stack systems biologist (wet lab + bioinformatics) focused on disentangling ecosystem dynamics by centering the oldest, foundational partners: prokaryotes. During my PhD I treated the human as an ecosystem, especially the gut, learned how bacteria influence health and disease and how to model and analyse metagenomes (<a href="https://www.mdc-berlin.de/de/forslund" target="_blank" rel="noopener">Forslund Lab</a>). Now I've zoomed out: whole ecosystems, their role in evolutionary change, and how to read their past via ancient and sedimentary DNA and geochemical records with confounder‑aware statistics — and I'm moving beyond bacteria to the other organisms preserved in ancient DNA.</p>
+          <p class="lede">I am a full‑stack systems biologist (wet lab + bioinformatics) focused on disentangling ecosystem dynamics by centering the oldest, foundational partners: prokaryotes. During my PhD I treated the human as an ecosystem, especially the gut, learned how bacteria influence health and disease and how to model and analyse metagenomes (<a href="https://www.mdc-berlin.de/de/forslund" target="_blank" rel="noopener">Forslund Lab</a>). Now I've zoomed out: whole ecosystems, their role in evolutionary change, and how to read their past via ancient and sedimentary DNA with confounder‑aware statistics — and I'm moving beyond bacteria to the other organisms preserved in ancient DNA.</p>
           <div class="cta">
             <a class="btn" href="TUPB_CV.pdf" target="_blank" rel="noopener">Open CV</a>
             <a class="btn alt" href="#current">What is going on!</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="about" class="container section" aria-label="About me">
+      <h2>About me</h2>
+      <div class="panel">
+        <p class="question">Are we seeing biology, or are we seeing what our methods have done to the data?</p>
+        <p class="muted" style="margin:0">I'm a postdoctoral researcher in the Department of Biosciences at the University of Oslo (dsTrain programme). That question guides how I work.</p>
+        <div class="about-grid">
+          <article class="card">
+            <div class="card-inner">
+              <h3>From human microbiomes to sedimentary DNA</h3>
+              <p>I started in human microbiomes, working across fecal and sputum samples. I then moved to sedimentary DNA, which gives access to ancient microbial communities and a way to reconstruct ecosystem history through microbes.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-inner">
+              <h3>A lake's microbial story</h3>
+              <p>My current case study is a former marine basin in northern Norway that is now a freshwater lake. I study bacteria and archaea in sediment cores, tracking community change, genetic potential versus actual activity, and tipping points in ecosystems.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-inner">
+              <h3>Evidence first</h3>
+              <p>I rely on careful data cleaning, authentication and contamination controls. DNA damage patterns, mapping quality and coverage tell me whether a result holds up. Next to microbial ecology and metagenomics, I'm growing into new groups, including fungal communities.</p>
+            </div>
+          </article>
+        </div>
+        <p class="closing">Microbes are my starting point, the ecosystem is the goal. ☺</p>
       </div>
     </section>
 
@@ -157,15 +191,10 @@
     <section id="current" class="container section" aria-label="What is going on">
       <h2>What is going on!</h2>
       <div id="news-list" style="margin-top:12px"></div>
-      <h3 class="subhead">What I'm reading</h3>
-      <p class="muted" id="current-intro"></p>
+      <h3 class="subhead"><span class="note">What I'm reading</span></h3>
+      <p class="muted panel" id="current-intro" style="padding:16px"></p>
       <div class="grid cols-2" id="current-grid"></div>
-      <p class="muted" id="current-updated" style="margin-top:12px"></p>
-
-      <figure class="moodboard">
-        <img src="assets/e613f06a16f783e05f6cc67db512b61e.jpg" alt="Collage of porous, sponge-, coral- and bone-like textures in white, terracotta, ochre and teal" loading="lazy">
-        <figcaption>Palette and texture inspiration: porous structures, from sponges to bone. [Credit / source to add]</figcaption>
-      </figure>
+      <p class="muted" style="margin-top:12px"><span class="note" id="current-updated"></span></p>
     </section>
 
     <section id="scicomm" class="container section" aria-label="Science Communication">
@@ -190,13 +219,6 @@
             <h3>Podcast</h3>
             <p>Conversations on microbes, climate, and health.</p>
             <a class="special" href="https://open.spotify.com/show/4weCV7aoTVJZm7pVAA3omm?si=bcf8c184ba5f4f02" target="_blank" rel="noopener">Listen on Spotify</a>
-          </div>
-        </article>
-        <article class="card wide">
-          <div class="card-inner">
-            <h3>Field Trip Log Book — Hammerfest</h3>
-            <p>Snapshots from Arctic fieldwork: metagenomic sampling, glacial lake stories, and microbes in motion.<br><em>More to come.</em></p>
-            <a class="special" href="assets/FieldTrip_Log.pdf" target="_blank" rel="noopener">Open log book</a>
           </div>
         </article>
       </div>
@@ -226,8 +248,7 @@
         var newsEl = document.getElementById('news-list');
         if(Array.isArray(cfg.news) && newsEl){
           newsEl.innerHTML = cfg.news.map(function(n){
-            return '<article class="news"><div class="meta card meta" style="all:unset;font-size:.85rem;font-weight:600;color:#2F6F6A;text-transform:uppercase">'+(n.date||'')+'</div>'+
-                   '<h3>'+(n.title||'')+'</h3><p style="margin:0">'+(n.text||'')+'</p></article>';
+            return '<article class="news"><div class="date">'+(n.date||'')+'</div><h3>'+(n.title||'')+'</h3><p>'+(n.text||'')+'</p></article>';
           }).join('');
         }
 
