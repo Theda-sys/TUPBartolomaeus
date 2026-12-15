@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Theda Bartolomaeus – Portfolio</title>
   <meta name="description" content="CV, publications, and science communication by Dr. Theda U. P. Bartolomaeus." />
-  <meta name="theme-color" content="#061217">
+  <meta name="theme-color" content="#000000">
   <style>
     :root{
-      --img-hero:url('assets/3736fbca7a4900cacf60f00c5fa7caa4.jpg');
-      --img-page:url('assets/ee235a5f5100672aa6a8d3d855c690f8.jpg');
-      --bg:#061217; --bg2:#0b191b; --panel:rgba(14,31,34,.68); --bar:rgba(27,47,51,.9);
+      --bg:#000000; --panel:rgba(10,18,19,.88); --bar:rgba(24,40,43,.95);
       --text:#cdd6d8; --dim:#8da2a5; --line:rgba(130,152,139,.28);
       --green:#7fb99a; --sand:#d8c3a2; --salmon:#d99a7c; --blue:#7596b8;
       --st-detected:#b5605a; --st-identified:#c99a55; --st-solved:#5f9e78;
@@ -19,28 +17,24 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth; background:var(--bg)}
-    body{margin:0; font-family:var(--mono); font-size:15px; line-height:1.65; color:var(--text); background:transparent}
-    body::before{content:""; position:fixed; inset:0; z-index:-3; background:var(--img-page) center/cover no-repeat}
-    body::after{content:""; position:fixed; inset:0; z-index:-2;
-      background:radial-gradient(ellipse at center, rgba(6,18,23,.45) 0%, rgba(6,18,23,.88) 100%)}
+    body{margin:0; font-family:var(--mono); font-size:15px; line-height:1.65; color:var(--text); background:var(--bg)}
     .scan{position:fixed; inset:0; z-index:50; pointer-events:none;
-      background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px)}
+      background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px)}
 
     a{color:var(--green); text-decoration:none; border-bottom:1px dotted var(--green)}
     a:hover{color:var(--sand); border-bottom-color:var(--sand)}
     a:focus-visible,button:focus-visible{outline:2px dashed var(--sand); outline-offset:3px}
     .container{max-width:var(--max); margin:0 auto; padding:0 20px}
 
-    header{position:sticky; top:0; z-index:20; background:rgba(6,18,23,.86); border-bottom:1px solid var(--line); backdrop-filter:blur(8px)}
+    header{position:sticky; top:0; z-index:20; background:rgba(0,0,0,.9); border-bottom:1px solid var(--line); backdrop-filter:blur(8px)}
     .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 0}
     .brand{color:var(--text); border:0; font-weight:700; letter-spacing:-.03em}
     .brand small{display:block; color:var(--dim); font-weight:400; font-size:.78rem; letter-spacing:0}
     .menu a{margin-left:4px; padding:6px 10px; border:0; color:var(--dim)}
     .menu a::before{content:"> "; color:var(--green)}
-    .menu a:hover{color:var(--sand); background:rgba(255,255,255,.05)}
+    .menu a:hover{color:var(--sand); background:rgba(255,255,255,.06)}
 
-    /* every block = same width, same look */
-    .win{width:100%; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+    .win{width:100%; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
     .bar{display:flex; justify-content:space-between; align-items:center; padding:7px 12px; background:var(--bar); border-bottom:1px solid var(--line); font-size:.78rem; color:var(--dim)}
     .dots span{display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:6px}
     .dots span:nth-child(1){background:#b3584f} .dots span:nth-child(2){background:#b89c4e} .dots span:nth-child(3){background:#58a066}
@@ -56,11 +50,7 @@
     .tiles .win:hover h3{color:var(--sand)}
 
     .hero{padding:44px 0 6px}
-    .hero .body{min-height:380px; display:flex; flex-direction:column; justify-content:flex-end; padding:26px;
-      background:
-        radial-gradient(ellipse at 70% 30%, transparent 35%, var(--bg) 100%),
-        linear-gradient(180deg, rgba(6,18,23,.15), rgba(6,18,23,.94) 78%),
-        var(--img-hero) center/cover no-repeat}
+    .hero .body{padding:26px}
     .prompt{color:var(--green)}
     h1{font-size:clamp(1.6rem,3.6vw,2.8rem); line-height:1.1; letter-spacing:-.06em; margin:10px 0 12px; color:var(--green); text-shadow:0 0 14px rgba(127,185,154,.35); font-weight:700}
     .cursor{display:inline-block; width:.55em; height:1em; background:var(--sand); vertical-align:-2px; animation:blink 1s steps(1) infinite}
@@ -77,16 +67,12 @@
     h2{font-size:1.3rem; margin:0 0 14px; color:var(--sand); font-weight:700; letter-spacing:-.04em}
     h2 .n{color:var(--dim); margin-right:8px}
 
-    pre{margin:0; overflow:auto; font-family:var(--mono); font-size:.85rem; line-height:1.55}
-    .k{color:var(--blue)} .f{color:var(--sand)} .s{color:var(--salmon)} .c{color:var(--dim)}
-
     .stepper{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap}
     .stepper button{font-family:var(--mono); font-size:.85rem; color:var(--dim); background:transparent; border:1px solid var(--line); border-radius:10px; padding:7px 12px; cursor:pointer}
     .stepper button[aria-selected="true"]{color:var(--green); border-color:var(--green)}
     .js .step{display:none} .js .step.on{display:block}
     .step h3{color:var(--sand)}
 
-    /* core sample viz */
     .viz{display:grid; grid-template-columns:130px 1fr; gap:14px; align-items:stretch}
     .layers{display:flex; flex-direction:column; height:300px; border:1px solid var(--line); border-radius:8px; overflow:hidden}
     .layer{flex:1; border:0; padding:0 10px; text-align:left; font-family:var(--mono); font-size:.78rem; line-height:1.3; color:#07120f; cursor:pointer; opacity:.75; transition:opacity .3s}
@@ -94,7 +80,7 @@
     .layer.fresh{background:#78a08a} .layer.transient{background:#8c8b66} .layer.marine{background:#5f8a93}
     .layer:hover,.layer.active{opacity:1}
     .layer.active{outline:2px solid var(--sand); outline-offset:-3px}
-    #net{width:100%; height:300px; display:block; background:rgba(0,0,0,.22); border-radius:8px}
+    #net{width:100%; height:300px; display:block; background:rgba(255,255,255,.03); border-radius:8px}
     #net .edge{stroke-opacity:.12; stroke-width:1; transition:stroke-opacity .4s}
     #net .node{fill-opacity:.2; transition:fill-opacity .4s; transform-box:fill-box; transform-origin:center}
     #net .lbl{font:11px var(--mono); fill:var(--text); opacity:0; transition:opacity .4s}
@@ -110,7 +96,7 @@
     .muted{color:var(--dim)}
     .divider{color:var(--dim); text-align:center; overflow:hidden; white-space:nowrap; margin:30px 0 0; letter-spacing:2px}
 
-    footer{margin-top:40px; border-top:1px solid var(--line); background:rgba(6,18,23,.92)}
+    footer{margin-top:40px; border-top:1px solid var(--line); background:#000}
     .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; padding:26px 0}
 
     @media (max-width:900px){
@@ -163,6 +149,22 @@
     <section id="about" class="section" aria-label="About me">
       <h2><span class="n">01</span>about_me</h2>
       <div class="stack">
+
+        <div class="tiles">
+          <div class="win">
+            <div class="bar"><span>▪ start.log</span></div>
+            <div class="body"><h3>Where I started</h3><p>Human microbiomes, mostly fecal and sputum samples. Then sediment DNA, because it lets me look at microbial communities from the past.</p></div>
+          </div>
+          <div class="win">
+            <div class="bar"><span>▪ now.log</span></div>
+            <div class="body"><h3>What's next</h3><p>Going deeper into ancient DNA and looking at more than just bacteria. I'm starting to work on fungi too.</p></div>
+          </div>
+          <div class="win">
+            <div class="bar"><span>▪ goal.log</span></div>
+            <div class="body"><h3>The goal</h3><p>Microbes are my starting point, the ecosystem is the goal. ☺</p></div>
+          </div>
+        </div>
+
         <div class="win">
           <div class="bar"><span>▪ question.txt</span><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
           <div class="body">
@@ -210,34 +212,6 @@
           </div>
         </div>
 
-        <div class="tiles">
-          <div class="win">
-            <div class="bar"><span>▪ start.log</span></div>
-            <div class="body"><h3>Where I started</h3><p>Human microbiomes, mostly fecal and sputum samples. Then sediment DNA, because it lets me look at microbial communities from the past.</p></div>
-          </div>
-          <div class="win">
-            <div class="bar"><span>▪ now.log</span></div>
-            <div class="body"><h3>What's next</h3><p>Going deeper into ancient DNA and looking at more than just bacteria. I'm starting to work on fungi too.</p></div>
-          </div>
-          <div class="win">
-            <div class="bar"><span>▪ goal.log</span></div>
-            <div class="body"><h3>The goal</h3><p>Microbes are my starting point, the ecosystem is the goal. ☺</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="win">
-        <div class="bar"><span>▪ loop.py (pseudocode, not real code)</span><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
-        <div class="body">
-<pre><span class="k">class</span> <span class="f">Theda</span>:
-    <span class="k">def</span> <span class="f">work</span>(self, sediment):
-        <span class="k">while</span> <span class="s">True</span>:
-            self.<span class="f">extract</span>(sediment)
-            self.<span class="f">authenticate</span>()   <span class="c"># damage patterns, controls</span>
-            self.<span class="f">ask</span>(<span class="s">"biology, or what my methods did to the data?"</span>)</pre>
-        </div>
       </div>
     </section>
 
@@ -297,9 +271,14 @@
         <a href="https://orcid.org/0000-0002-5156-7184" target="_blank" rel="noopener">ORCID</a><br>
         <a href="https://bsky.app/profile/theda.bsky.social" target="_blank" rel="noopener">Bluesky</a>
       </div>
-      <div class="muted">last_updated: 2026-12-14</div>
+      <div class="muted">last_updated: 2026-12-15</div>
     </div>
   </footer>
+
+  <!-- Visitor counter: replace YOURCODE with your GoatCounter site code, then delete the two comment lines around the script.
+  <script data-goatcounter="https://YOURCODE.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  -->
 
   <script>
     document.documentElement.classList.add('js');
