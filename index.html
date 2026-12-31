@@ -1,227 +1,608 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Theda Bartolomaeus – Portfolio</title>
-  <meta name="description" content="CV, publications, and science communication by Dr. Theda U. P. Bartolomaeus." />
-  <meta name="theme-color" content="#0f1012">
-  <style>
-    :root{
-      --bg0:#0d0e11;
-      --bg1:#111316;
-      --panel:#16191d;
-      --panel-2:#1b1f24;
-      --text:#e7e8ea;
-      --muted:#a6aab1;
-      --border:rgba(255,255,255,.07);
-      --accent:#c9ccd1;
-      --radius:18px;
-      --shadow:0 10px 30px rgba(0,0,0,.45);
-      --max:1040px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial; color:var(--text); background:var(--bg0); line-height:1.6; -webkit-font-smoothing:antialiased;}
-    a{color:var(--accent); text-decoration:none}
-    a:hover{text-decoration:underline}
-    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
-    header{position:sticky; top:0; z-index:20; background:rgba(17,19,22,.75); border-bottom:1px solid var(--border); backdrop-filter: blur(8px) saturate(140%)}
-    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
-    .brand{font-weight:700; letter-spacing:.2px}
-    .brand small{display:block; color:var(--muted); font-weight:400; font-size:.85rem}
-    .menu a{margin-left:14px; padding:8px 12px; border-radius:12px; border:1px solid transparent}
-    .menu a:focus-visible{outline:2px dashed var(--accent); outline-offset:3px}
-    .hero{position:relative; min-height:58vh; display:flex; align-items:center; isolation:isolate;}
-    .hero::before{content:""; position:absolute; inset:0; background:url('assets/bg.jpg') center/cover no-repeat; z-index:-2;}
-    .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,11,13,.65), rgba(10,11,13,.65)); z-index:-1;}
-    .hero-inner{padding:64px 0}
-    .badge{display:inline-block; background:#1b1f24; color:var(--muted); padding:6px 12px; border:1px solid var(--border); border-radius:999px; font-size:.9rem}
-    h1{font-size:clamp(1.9rem, 2.6vw, 3rem); line-height:1.15; margin:12px 0}
-    .lede{color:var(--muted); font-size:1.075rem}
-    .cta{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap}
-    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid var(--border); background:linear-gradient(180deg, var(--panel), var(--bg1)); color:var(--text); box-shadow:var(--shadow)}
-    .btn:hover{background:var(--panel-2); transform:translateY(-1px)}
-    .section{padding:44px 0 18px}
-    .grid{display:grid; gap:22px; grid-template-columns:repeat(3, 1fr)}
-    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0)); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden}
-    .card.wide{grid-column:1 / -1}
-    .card-inner{padding:20px}
-    .card h3{margin:6px 0 6px}
-    .card p{color:var(--muted); margin:0 0 12px}
-    .card a.special{display:inline-block; padding:10px 14px; border-radius:12px; background:#1b1f24; color:var(--text); border:1px solid var(--border)}
-    .card a.special:hover{background:var(--panel-2)}
-    footer{margin-top:56px; border-top:1px solid var(--border); background:var(--bg1)}
-    .footer-grid{display:grid; grid-template-columns:2fr 1fr; gap:24px; padding:32px 0}
-    .contact li{margin:8px 0}
-    .muted{color:var(--muted)}
-    @media (max-width: 900px){
-      .grid{grid-template-columns:1fr}
-      .footer-grid{grid-template-columns:1fr}
-    }
-  </style>
-  <script type="application/json" id="current-papers">{
-    "updated": "2025-10-03",
-    "intro": "What I'm grappling with for <strong>MELT</strong> right now: (1) <em>provenance</em> — is the signal local or transported? (2) <em>contemporaneity</em> — did the microbes really live when this layer formed, or are we seeing downward mixing/reworking? (3) <em>tempo</em> — can we trace evolutionary change or division/substitution rates that are consistent with the age of the layer?",
-    "items": [
-      {
-        "title": "sedaDNA depositional taphonomy: why it matters for MELT",
-        "summary": "I'm trying to apply this framework to reason about <strong>local vs. regional/distal</strong> sedaDNA signals. The contrasting taphonomic regimes across different settings might help me argue whether what I see in a given stratum is truly <em>in situ</em> or has been <em>reworked</em>. That's central to defending that a bacterial community belongs to the time of deposition.",
-        "url": "https://www.biorxiv.org/content/10.1101/2025.04.30.651409v1.full.pdf"
-      },
-      {
-        "title": "Tracking evolutionary change and making \"old\" plausible",
-        "summary": "To support that signals are genuinely ancient, I'm looking at work that links ancient DNA to <strong>molecular clocks and time‑dependent rates</strong>. If we detect clock‑like signal or plausible rate bounds for bacteria, that strengthens the case that the communities are not modern contaminants but reflect <em>past</em> populations.",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10832523/"
-      }
-    ]
-  }</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Theda UP Bartolomaeus</title>
+  <meta name="description" content="Microbial worlds, living and ancient. Tracing how communities assemble across space and time.">
+  <meta name="theme-color" content="#000000">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/past.css">
+  <link rel="stylesheet" href="css/damage.css">
+  <link rel="stylesheet" href="css/travel.css">
+  <link rel="stylesheet" href="css/parts.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="module" src="js/main.js"></script>
 </head>
-<body>
-  <header>
-    <div class="container nav" role="navigation" aria-label="Main navigation">
-      <div class="brand">Theda Bartolomaeus<small>Postdoctoral Researcher – Systems Biology & Microbiomes</small></div>
-      <nav class="menu">
-        <a href="#cvpub">CV</a>
-        <a href="TUPB_Publication.pdf" target="_blank" rel="noopener">Publications </a>
-        <a href="#current">Current</a>
-        <a href="#scicomm">Science Communication</a>
-      </nav>
-    </div>
+<body class="is-loading" data-realm="home">
+
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <!-- starting page; strength = --home-photo in css/home.css -->
+    <img class="backdrop__img" data-place="home" alt="" decoding="async" sizes="100vw"
+         srcset="assets/img/home-pixelsort-1000.jpg 1000w, assets/img/home-pixelsort.jpg 2000w"
+         src="assets/img/home-pixelsort.jpg">
+    <img class="backdrop__img" data-place="ocean" alt="" decoding="async"
+         data-src="assets/img/ocean-forst.jpg"
+         data-srcset="assets/img/ocean-forst-1000.jpg 1000w, assets/img/ocean-forst.jpg 2000w">
+    <img class="backdrop__img" data-place="soil" alt="" decoding="async"
+         data-src="assets/img/soil-forest.jpg"
+         data-srcset="assets/img/soil-forest-1000.jpg 546w, assets/img/soil-forest.jpg 1093w">
+    <img class="backdrop__img" data-place="human" alt="" decoding="async"
+         data-src="assets/img/human-foto.jpg"
+         data-srcset="assets/img/human-foto-1000.jpg 1000w, assets/img/human-foto.jpg 2000w">
+    <img class="backdrop__img" data-place="cave" alt="" decoding="async"
+         data-src="assets/img/cave-rock.jpg"
+         data-srcset="assets/img/cave-rock-1000.jpg 745w, assets/img/cave-rock.jpg 1490w">
+    <img class="backdrop__img" data-place="mud" alt="" decoding="async"
+         data-src="assets/img/past-mud.jpg"
+         data-srcset="assets/img/past-mud-1000.jpg 748w, assets/img/past-mud.jpg 1497w">
+    <img class="backdrop__img" data-place="ice" alt="" decoding="async"
+         data-src="assets/img/cave-ice.jpg"
+         data-srcset="assets/img/cave-ice-1000.jpg 506w, assets/img/cave-ice.jpg 1013w">
+    <!-- project parts: data-place = `backdrop` in js/content/projects.js -->
+    <img class="backdrop__img" data-place="jossavannet" alt="" decoding="async"
+         data-src="assets/img/jossavannet-lake.jpg"
+         data-srcset="assets/img/jossavannet-lake-1000.jpg 1000w, assets/img/jossavannet-lake.jpg 2000w">
+  </div>
+
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="brand">
+    <!-- starting page only: opens dialog#about. The other pages have no header (about.css) -->
+    <button class="brand__mark brand__me" id="about-open" type="button" aria-haspopup="dialog" aria-label="Theda UP Bartolomaeus: about me, CV and publications">Theda UP Bartolomaeus</button>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <div>
-          <span class="badge">Hi, I'm Theda</span>
-          <h1>Microbes run the show — I study how they shape ecosystems.</h1>
-          <p class="lede">I am a full‑stack systems biologist (wet lab + bioinformatics) focused on disentangling ecosystem dynamics by centering the oldest, foundational partners: prokaryotes. During my PhD I treated the human as an ecosystem especially the gut, learned how bacteria influence health and disease and how to model/analyse metagenomes (<a href="https://www.mdc-berlin.de/de/forslund" target="_blank" rel="noopener">Forslund Lab</a>). Now I’ve zoomed out: prokaryotes in whole ecosystems, their role in evolutionary change, and how to read their past via paleogenomics + geochemical records with confounder‑aware statistics.</p>
-          <div class="cta">
-            <a class="btn" href="TUPB_CV.pdf" target="_blank" rel="noopener">Open CV</a>
-            <a class="btn" href="#scicomm">Explore Science Communication</a>
+  <section class="loader" id="loader" aria-label="Loading">
+    <p class="loader__count mono" aria-hidden="true"><span id="loader-count">00</span></p>
+    <p class="loader__label" role="status">Connect the system</p>
+  </section>
+
+  <div class="world" id="world">
+
+    <!-- HOME -->
+    <main class="realm realm--home" data-realm="home" aria-labelledby="home-title">
+      <button class="skip-news" type="button"><span>Updates &amp; notes</span></button>
+
+      <div class="home__foot">
+        <div class="home__intro">
+          <p class="home__tag mono">Microbial ecology&ensp;/&ensp;Sedimentary ancient DNA</p>
+          <h1 class="home__title" id="home-title" tabindex="-1" data-focus>
+            <span class="line">Microbial worlds, living and ancient</span>
+            <span class="line">Tracing how communities assemble across space and time</span>
+          </h1>
+        </div>
+        <nav class="hints" aria-label="Explore">
+          <a class="hint hint--left" href="#microbes">
+            <span class="hint__index mono" aria-hidden="true">01 / Space</span>
+            <span class="hint__row">
+              <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span>Living habitats</span>
+            </span>
+          </a>
+          <a class="hint hint--down" href="#past">
+            <span class="hint__index mono" aria-hidden="true">02 / Time</span>
+            <span class="hint__row">
+              <span>Time travel</span>
+              <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Below the first screen: one normal-flow column (News, Stories). CV and PDFs: "Theda" panel, dialog#about -->
+      <div class="home__below">
+        <section class="home__news" id="news">
+          <h2 class="home__section-title mono">News</h2>
+          <!-- newest first. Titles and DOIs: projects/my_website/me/TUPB_Publication_2026-12.pdf.
+               The one-line summaries paraphrase the titles only. To add a paper, copy one <li>. -->
+          <ul class="news__list">
+            <li class="news__item">
+              <p class="news__meta mono">2026 · Nature Communications</p>
+              <h3 class="news__title"><a href="https://doi.org/10.1038/s41467-026-78400-4" target="_blank" rel="noopener">Microbial ecological instability and non-linear host interactions shape airway inflammation in HIV-associated COPD</a></h3>
+              <p class="news__text">How an unstable airway microbiome and the body’s own responses shape inflammation in a chronic lung disease linked to HIV.</p>
+            </li>
+            <li class="news__item">
+              <p class="news__meta mono">2026 · Genome Medicine</p>
+              <h3 class="news__title"><a href="https://doi.org/10.1186/s13073-026-01765-0" target="_blank" rel="noopener">Machine learning identifies microbiome and clinical predictors of sustained weight loss following prolonged fasting</a></h3>
+              <p class="news__text">Which microbiome and clinical features predict lasting weight loss after a long fast.</p>
+            </li>
+            <li class="news__item">
+              <p class="news__meta mono">2026 · Nature Communications</p>
+              <h3 class="news__title"><a href="https://doi.org/10.1038/s41467-026-75755-6" target="_blank" rel="noopener">Towards a proteomic plasma biomarker panel for diagnosing vasculitis remission</a></h3>
+              <p class="news__text">A step towards using proteins in the blood to tell when vasculitis is in remission.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Theda's own stories (PDFs) and the podcast. To add one, copy one <li>. -->
+        <section class="home__news" id="stories">
+          <h2 class="home__section-title mono">Stories</h2>
+          <ul class="news__list">
+            <li class="news__item">
+              <p class="news__meta mono">Short story · PDF · 93 KB</p>
+              <h3 class="news__title"><a href="assets/docs/Tide_Garden.pdf" target="_blank" rel="noopener">Tide Garden</a></h3>
+              <p class="news__text">Before their inoculation, all children must visit the Tide Gardens.</p>
+            </li>
+            <li class="news__item">
+              <p class="news__meta mono">Short story · PDF · 93 KB</p>
+              <h3 class="news__title"><a href="assets/docs/Biopolis.pdf" target="_blank" rel="noopener">Biopolis</a></h3>
+              <p class="news__text">A short sci-fi story set in a microbial city.</p>
+            </li>
+            <li class="news__item">
+              <p class="news__meta mono">Podcast · Apple Podcasts</p>
+              <h3 class="news__title"><a href="https://podcasts.apple.com/de/podcast/biopolis-into-the-microbiome/id1822739797" target="_blank" rel="noopener">Biopolis – into the microbiome</a></h3>
+              <p class="news__text">A science podcast and science-fiction audio series in six episodes. Also on <a href="https://open.spotify.com/show/4weCV7aoTVJZm7pVAA3omm" target="_blank" rel="noopener">Spotify</a>.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- LEFT: Microbes -->
+    <section class="realm realm--microbes" data-realm="microbes" aria-labelledby="microbes-title" inert>
+      <div class="realm__scroll">
+        <article class="story">
+
+          <section class="beat beat--narrative" data-shape="drift">
+            <div class="beat__text">
+              <div class="beat__group">
+                <p class="kicker mono">Section 01 · Substrate</p>
+                <h2 class="realm__title" id="microbes-title" tabindex="-1" data-focus>Microbes are everywhere</h2>
+                <p class="lead">Microbes are not a niche, they are the living substrate</p>
+                <p class="gloss mono">substrate: the living foundation everything else builds on</p>
+                <p data-claim>They have been here for billions of years. <button class="ref" type="button" data-ref="mcfallngai2013"></button></p>
+                <p data-claim>They connect us to the environment, and the environment to us. <button class="ref" type="button" data-ref="mcfallngai2013 falkowski2008"></button></p>
+                <p>Everything keeps changing.</p>
+              </div>
+
+              <hr class="beat__divider" data-morph="walls">
+
+              <div class="beat__group">
+                <p class="kicker mono">Historical framing · Isolation</p>
+                <p class="big">For a long time, microbes were treated primarily as pathogens to isolate and suppress</p>
+              </div>
+
+              <hr class="beat__divider" data-morph="coupling">
+
+              <div class="beat__group">
+                <p class="kicker mono">Coupling</p>
+                <p class="big">Look closer, and the boundary dissolves</p>
+                <p data-claim>Animals live in a bacterial world, relying on microbial partners to develop, defend themselves, and digest food. <button class="ref" type="button" data-ref="mcfallngai2013"></button></p>
+              </div>
+
+              <hr class="beat__divider" data-morph="web">
+
+              <div class="beat__group">
+                <p class="kicker mono">Sympoiesis</p>
+                <p class="statement">Nothing makes itself, everything is made with others</p>
+                <p data-claim>Donna Haraway calls this <em>sympoiesis</em>: making-with. <button class="ref" type="button" data-ref="haraway2016"></button></p>
+                <p data-claim>Even human digestion depends on microbial partners to break down what we eat. <button class="ref" type="button" data-ref="koh2016"></button></p>
+                <button class="plate makewith" type="button" aria-controls="places-beat" aria-expanded="false">
+                  <span class="plate__index mono" aria-hidden="true">01–04 / Habitats</span>
+                  <span class="plate__row"><span>Inspect four habitats</span><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="beat beat--places" id="places-beat" data-shape="places" hidden>
+            <div class="beat__text">
+              <p class="kicker mono">Microbes are everywhere · Comparative habitats</p>
+              <p class="big">Select a habitat on Earth</p>
+              <p data-claim>Microbial communities drive the chemical cycles that all larger life depends on. <button class="ref" type="button" data-ref="falkowski2008"></button></p>
+              <p>Open a habitat record.</p>
+            </div>
+          </section>
+
+        </article>
+      </div>
+
+      <ul class="places" aria-label="Four places" inert>
+        <li><a class="place" href="#microbes/ocean" data-place="ocean"><span class="place__index mono" aria-hidden="true">01 / Pelagic</span><span>Ocean</span></a></li>
+        <li><a class="place" href="#microbes/soil"  data-place="soil"><span class="place__index mono" aria-hidden="true">02 / Rhizosphere</span><span>Soil</span></a></li>
+        <li><a class="place" href="#microbes/human" data-place="human"><span class="place__index mono" aria-hidden="true">03 / Host-associated</span><span>Human</span></a></li>
+        <li><a class="place" href="#microbes/cave"  data-place="cave"><span class="place__index mono" aria-hidden="true">04 / Subsurface</span><span>Cave &amp; deep rock</span></a></li>
+      </ul>
+
+      <!-- OCEAN -->
+      <section class="scene" data-place="ocean" aria-labelledby="ocean-title" inert>
+        <div class="scene__scroll">
+          <div class="scene__text">
+            <a class="plate plate--back" href="#microbes">
+              <span class="plate__index mono" aria-hidden="true">01–04 / Habitats</span>
+              <span class="plate__row"><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Four places</span></span>
+            </a>
+            <p class="kicker mono">Habitat 01 / 04</p>
+            <h2 class="scene__title" id="ocean-title" tabindex="-1" data-focus>Ocean</h2>
+            <p class="lead" data-claim>The pelagic water column holds dense microbial populations <button class="ref" type="button" data-ref="whitman1998"></button></p>
+            <p data-claim>Phototrophs fix carbon much as terrestrial plants do. <button class="ref" type="button" data-ref="field1998"></button></p>
+            <p data-claim>Reciprocal turnover links organic waste from one guild to the next. <button class="ref" type="button" data-ref="falkowski2008"></button></p>
+
+            <aside class="factcard" aria-label="Small facts: ocean">
+              <p class="factcard__head mono">Recorded estimates</p>
+              <ul class="factcard__list">
+                <li class="fact" data-claim>Approximately <strong>1.2 × 10<sup>29</sup></strong> prokaryotic cells occupy open-ocean waters. <button class="ref" type="button" data-ref="whitman1998"></button>
+                  <span class="fact__gloss mono">10<sup>29</sup>: order-of-magnitude cell count</span></li>
+                <li class="fact" data-claim>Marine phytoplankton drive <strong>roughly half</strong> of global net primary production. <button class="ref" type="button" data-ref="field1998"></button></li>
+                <li class="fact" data-claim>Microbes regulate oceanic carbon, nitrogen and phosphorus cycling. <button class="ref" type="button" data-ref="falkowski2008"></button></li>
+              </ul>
+            </aside>
+
+            <p class="scene__caption mono">Plate: coastal forest · overlay: schematic</p>
+            <a class="plate plate--next" href="#microbes/soil">
+              <span class="plate__index mono" aria-hidden="true">02 / Rhizosphere</span>
+              <span class="plate__row"><span>Next: Soil</span><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="cvpub" class="container section" aria-label="CV & Publications">
-      <h2>CV & Publications</h2>
-      <div class="grid cols-2">
-        <article class="card">
-          <div class="card-inner">
-            <h3>Curriculum Vitae</h3>
-            <a class="special" href="TUPB_CV.pdf" target="_blank" rel="noopener">Open CV</a>
+      <!-- SOIL -->
+      <section class="scene" data-place="soil" aria-labelledby="soil-title" inert>
+        <div class="scene__scroll">
+          <div class="scene__text">
+            <a class="plate plate--back" href="#microbes">
+              <span class="plate__index mono" aria-hidden="true">01–04 / Habitats</span>
+              <span class="plate__row"><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Four places</span></span>
+            </a>
+            <p class="kicker mono">Habitat 02 / 04</p>
+            <h2 class="scene__title" id="soil-title" tabindex="-1" data-focus>Soil</h2>
+            <p class="lead" data-claim>Soil matrices sustain high taxonomic density <button class="ref" type="button" data-ref="torsvik2002"></button></p>
+            <p data-claim>At the root interface, plants and microbes operate as a coupled system. <button class="ref" type="button" data-ref="berendsen2012"></button></p>
+
+            <aside class="factcard" aria-label="Small facts: soil">
+              <p class="factcard__head mono">Recorded estimates</p>
+              <ul class="factcard__list">
+                <li class="fact" data-claim>Fertile soil can contain <strong>10<sup>9</sup>–10<sup>10</sup></strong> microbial cells per gram. <button class="ref" type="button" data-ref="torsvik2002"></button></li>
+                <li class="fact" data-claim>Soil microbes contribute to nitrogen fixation and phosphorus mobilization. <button class="ref" type="button" data-ref="vanderheijden2008"></button></li>
+                <li class="fact" data-claim>In the <strong>rhizosphere</strong>, symbionts exchange nutrients and buffer roots against pathogens. <button class="ref" type="button" data-ref="berendsen2012"></button></li>
+              </ul>
+            </aside>
+
+            <p class="scene__caption mono">Plate: forest floor · overlay: schematic</p>
+            <a class="plate plate--next" href="#microbes/human">
+              <span class="plate__index mono" aria-hidden="true">03 / Host-associated</span>
+              <span class="plate__row"><span>Next: Human</span><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
           </div>
-        </article>
-        <article class="card">
-          <div class="card-inner">
-            <h3>Publication list</h3>
-            <a class="special" href="TUPB_Publication.pdf" target="_blank" rel="noopener">Open publication list</a>
-          </div>
-        </article>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <section id="current" class="container section" aria-label="Current paper obsession">
-      <h2>Current paper obsession</h2>
-      <p class="muted" id="current-intro"></p>
-      <div class="grid" id="current-grid"></div>
-      <p class="muted" id="current-updated" style="margin-top:12px"></p>
-    </section>
+      <!-- HUMAN -->
+      <section class="scene" data-place="human" aria-labelledby="human-title" inert>
+        <div class="scene__scroll">
+          <div class="scene__text">
+            <a class="plate plate--back" href="#microbes">
+              <span class="plate__index mono" aria-hidden="true">01–04 / Habitats</span>
+              <span class="plate__row"><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Four places</span></span>
+            </a>
+            <p class="kicker mono">Habitat 03 / 04</p>
+            <h2 class="scene__title" id="human-title" tabindex="-1" data-focus>Human</h2>
+            <p class="lead">The human body is a multi-species assembly shaped by health and disease</p>
+            <p data-claim>Bacterial cell counts are on the same order as human somatic cells, concentrated in the colon. <button class="ref" type="button" data-ref="sender2016"></button></p>
 
-    <section id="scicomm" class="container section" aria-label="Science Communication">
-<h2>Science Communication</h2>
-<div class="grid">
-<article class="card">
-<div class="card-inner">
-<h3>Overview / Projects </h3>
-<p>Ecology and evolution belong together. Through accessible visuals and interactive storytelling I keep microbes in view, because otherwise we are half-blind.</p>
-<a class="special" href="TUPB_PublicOut.pdf" target="_blank" rel="noopener">Open projects</a>
-</div>
-</article>
-<article class="card">
-<div class="card-inner">
-<h3>Biopolis — a short sci-fi story</h3>
-<p>A narrative journey through a microbial city.</p>
-<a class="special" href="biopolis.pdf" target="_blank" rel="noopener">Read story</a>
-</div>
-</article>
-<article class="card">
-<div class="card-inner">
-<h3>Podcast</h3>
-<p>Conversations on microbes, climate, and health.</p>
-<a class="special" href="https://open.spotify.com/show/4weCV7aoTVJZm7pVAA3omm?si=bcf8c184ba5f4f02" target="_blank" rel="noopener">Listen on Spotify</a>
-</div>
-</article>
-<article class="card wide">
-<div class="card-inner">
-<h3>Field Trip Log Book — Hammerfest</h3>
-<p>Snapshots from Arctic fieldwork: metagenomic sampling, glacial lake stories, and microbes in motion.<br><em>More to come.</em></p>
-<a class="special" href="Trip.pdf" target="_blank" rel="noopener">Open log book</a>
-</div>
-</article>
-</div>
-</section>
-  </main>
+            <nav class="topic-switch mono" aria-label="Topics">
+              <button class="topic-switch__btn is-active" type="button" data-topic-btn="overview">Overview</button>
+              <button class="topic-switch__btn" type="button" data-topic-btn="immunity">Immunity</button>
+              <button class="topic-switch__btn" type="button" data-topic-btn="digestion">Digestion</button>
+              <button class="topic-switch__btn" type="button" data-topic-btn="health">Health &amp; Disease</button>
+            </nav>
 
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <strong>Theda Bartolomaeus</strong>
-        <p class="muted">Contact: <a href="mailto:th.bartolomaeus@gmail.com">th.bartolomaeus@gmail.com</a></p>
-      </div>
-      <div class="muted">
-        <div><a href="https://orcid.org/0000-0002-5156-7184" target="_blank" rel="noopener">ORCID</a></div>
-        <div><a href="https://bsky.app/profile/theda.bsky.social" target="_blank" rel="noopener">Bluesky</a></div>
-      </div>
-      <div class="muted">Last updated: <span id="last-updated">—</span></div>
-    </div>
-  </footer>
-  <script>
-    (function(){
-      try{
-        const cfgEl = document.getElementById('current-papers');
-        if(!cfgEl) return;
-        const cfg = JSON.parse(cfgEl.textContent);
-        const introEl = document.getElementById('current-intro');
-        const gridEl = document.getElementById('current-grid');
-        const updEl = document.getElementById('current-updated');
-        if(cfg.intro && introEl){ introEl.innerHTML = cfg.intro; }
-        if(cfg.updated && updEl){ updEl.textContent = 'Last updated: ' + cfg.updated; }
-        if(Array.isArray(cfg.items) && gridEl){
-          gridEl.innerHTML = cfg.items.map(it => `
-            <article class="card">
-              <div class="card-inner">
-                <h3>${it.title || ''}</h3>
-                <p>${it.summary || ''}</p>
-                ${it.url ? `<a class="special" href="${it.url}" target="_blank" rel="noopener">Open</a>` : ''}
+            <aside class="factcard" aria-label="In short: human">
+              <p class="factcard__head mono">In short</p>
+              <div data-topic="overview">
+                <p class="fact" data-claim>You carry roughly <strong>38 trillion</strong> bacterial cells. That is about one for every human cell, not ten as once thought. <button class="ref" type="button" data-ref="sender2016"></button></p>
+                <p class="fact" data-claim>A human is not a single organism, but a living ecosystem built together with microbes. <button class="ref" type="button" data-ref="gilbert2012"></button></p>
+                <p class="fact" data-claim>Where you live, what you eat and how old you are shape which microbes call your body home. <button class="ref" type="button" data-ref="yatsunenko2012"></button></p>
               </div>
-            </article>
-          `).join('');
-        }
-      }catch(e){ /* silent */ }
-    })();
-  </script>
-  <script>
-    (function(){
-      try{
-        const cfgEl = document.getElementById('current-papers');
-        if(!cfgEl) return;
-        const cfg = JSON.parse(cfgEl.textContent);
-        // Footer timestamp
-        const le = document.getElementById('last-updated');
-        if(le && cfg.updated){ le.textContent = cfg.updated; }
-        // Cache-bust hero background using date version
-        const v = (cfg.updated||'').replace(/[^0-9]/g,'');
-        if(v){
-          const styleTag = document.createElement('style');
-          styleTag.textContent = `.hero::before{background-image:url('assets/bg.jpg?v=${v}') !important;}`;
-          document.head.appendChild(styleTag);
-        }
-      }catch(e){ /* noop */ }
-    })();
-  </script>
+              <div data-topic="immunity" hidden>
+                <p class="fact" data-claim>Commensal taxa support barrier integrity, immune calibration and colonization resistance. <button class="ref" type="button" data-ref="belkaid2014"></button></p>
+                <p class="fact" data-claim>Good microbes act like teachers: they help train immune cells to tell harmless food from real threats. <button class="ref" type="button" data-ref="round2009"></button></p>
+                <p class="fact" data-claim>Losing contact with everyday microbes may leave the immune system undertrained. <button class="ref" type="button" data-ref="finlay2021"></button></p>
+                <p class="fact" data-claim>Resident microbes take up space and nutrients, which makes it hard for dangerous invaders to move in. <button class="ref" type="button" data-ref="buffie2013"></button></p>
+              </div>
+              <div data-topic="digestion" hidden>
+                <p class="fact" data-claim>Colonic fermentation yields <strong>short-chain fatty acids</strong> that nourish epithelial cells. <button class="ref" type="button" data-ref="koh2016"></button></p>
+                <p class="fact" data-claim>We lack the enzymes to digest most plant fibre. We feed it to our gut microbes, and they feed us back. <button class="ref" type="button" data-ref="sonnenburg2014"></button></p>
+                <p class="fact" data-claim>Some gut bacteria make vitamins, such as folate and vitamin K. <button class="ref" type="button" data-ref="leblanc2013"></button></p>
+                <p class="fact" data-claim>Microbes unlock nutrients from complex foods and break down plant compounds the body could not process alone. <button class="ref" type="button" data-ref="rowland2018"></button></p>
+              </div>
+              <div data-topic="health" hidden>
+                <p class="fact" data-claim>Shifts in microbial community structure are associated with inflammatory, metabolic and neurological conditions; global surveys show composition varies with age, geography and diet. <button class="ref" type="button" data-ref="belkaid2014"></button></p>
+                <p class="fact" data-claim>A diverse, balanced community goes with good health. Lower diversity is linked to chronic conditions such as inflammatory bowel disease and metabolic disease. <button class="ref" type="button" data-ref="lynch2016"></button></p>
+                <p class="fact" data-claim>Broad-spectrum antibiotics clear out helpful microbes along with harmful ones, and can leave the ecosystem vulnerable for a while. <button class="ref" type="button" data-ref="blaser2016"></button></p>
+                <p class="fact" data-claim>Gut microbes are less diverse in industrialised lifestyles than in traditional ones. <button class="ref" type="button" data-ref="pasolli2019"></button></p>
+              </div>
+            </aside>
+
+            <p class="scene__caption mono">Overlay: schematic, not to scale</p>
+            <a class="plate plate--next" href="#microbes/cave">
+              <span class="plate__index mono" aria-hidden="true">04 / Subsurface</span>
+              <span class="plate__row"><span>Next: Cave &amp; deep rock</span><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
+        </div>
+        <nav class="stage-topics mono" aria-label="Topic regions">
+          <button class="stage-topic is-active" type="button" data-stage-topic="overview" tabindex="-1" style="--tx:50%;--ty:6%">Overview</button>
+          <button class="stage-topic" type="button" data-stage-topic="immunity" tabindex="-1" style="--tx:14%;--ty:30%">Immunity</button>
+          <button class="stage-topic" type="button" data-stage-topic="digestion" tabindex="-1" style="--tx:50%;--ty:92%">Digestion</button>
+          <button class="stage-topic" type="button" data-stage-topic="health" tabindex="-1" style="--tx:86%;--ty:30%">Health &amp; Disease</button>
+        </nav>
+      </section>
+
+      <!-- CAVE -->
+      <section class="scene" data-place="cave" aria-labelledby="cave-title" inert>
+        <div class="scene__scroll">
+          <div class="scene__text">
+            <a class="plate plate--back" href="#microbes">
+              <span class="plate__index mono" aria-hidden="true">01–04 / Habitats</span>
+              <span class="plate__row"><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Four places</span></span>
+            </a>
+            <p class="kicker mono glow" style="--i:0">Habitat 04 / 04</p>
+            <h2 class="scene__title glow" style="--i:0" id="cave-title" tabindex="-1" data-focus>Cave &amp; deep rock</h2>
+            <p class="lead glow" style="--i:1" data-claim>Subsurface biosphere communities persist without solar radiation <button class="ref" type="button" data-ref="kallmeyer2012 magnabosco2018"></button></p>
+            <p class="glow" style="--i:2" data-claim>Chemolithotrophic metabolism draws on rock–water reactions. <button class="ref" type="button" data-ref="magnabosco2018 hoehler2013"></button></p>
+
+            <aside class="factcard glow" style="--i:3" aria-label="Small facts: cave and deep rock">
+              <p class="factcard__head mono">Recorded estimates</p>
+              <ul class="factcard__list">
+                <li class="fact" data-claim>Marine subsurface sediments contain roughly <strong>2.9 × 10<sup>29</sup></strong> cells. <button class="ref" type="button" data-ref="kallmeyer2012"></button></li>
+                <li class="fact" data-claim>Continental fracture fluids hold an estimated <strong>2–6 × 10<sup>29</sup></strong> cells. <button class="ref" type="button" data-ref="magnabosco2018"></button></li>
+                <li class="fact" data-claim>Maintenance metabolic rates can run <strong>10<sup>4</sup>–10<sup>6</sup>× slower</strong> than surface counterparts. <button class="ref" type="button" data-ref="hoehler2013"></button></li>
+                <li class="fact" data-claim><strong>Syntrophy</strong> couples archaea and bacteria across extreme energy limits. <button class="ref" type="button" data-ref="mcglynn2015"></button></li>
+              </ul>
+            </aside>
+
+            <p class="scene__caption mono glow" style="--i:4">Plate: rock surface · overlay: schematic</p>
+            <a class="plate plate--next" href="#microbes">
+              <span class="plate__index mono" aria-hidden="true">01–04 / Habitats</span>
+              <span class="plate__row"><span>Return to habitats</span><svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <a class="back" href="#home">
+        <span class="back__index mono" aria-hidden="true">00 / Index</span>
+        <span class="back__row">
+          <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          <span>Home</span>
+        </span>
+      </a>
+      <p class="stage-label mono" aria-hidden="true">01 / Living habitats</p>
+    </section>
+
+    <!-- DOWN: Look into the past -->
+    <section class="realm realm--past" data-realm="past" aria-labelledby="past-title" inert>
+      <!-- Project timeline, far right. Built from js/content/projects.js
+           (js/scenes/projects.js): to add a part, add one entry there.
+           is-active = the part on show; is-soon = announced, not built. -->
+      <aside class="timeline-rail mono" aria-label="Project timeline">
+        <ol class="timeline-rail__parts"></ol>
+      </aside>
+      <!-- Stage 7: the DNA figure (js/scenes/damage.js draws it) and its four presets.
+           The years are illustrative: see the header of damage.js. -->
+      <div class="damage" role="group" aria-label="DNA damage, schematic">
+        <div class="damage__stage">
+          <p class="damage__caption mono"></p>
+        </div>
+        <ol class="damage__presets" aria-label="Age of the DNA, youngest first">
+          <li><button class="damage__preset" type="button">01 / Intact</button></li>
+          <li><button class="damage__preset" type="button" aria-label="02 / about a hundred years, illustrative">02 / 10² yr</button></li>
+          <li><button class="damage__preset" type="button" aria-label="03 / about a thousand years, illustrative">03 / 10³ yr</button></li>
+          <li><button class="damage__preset" type="button">04 / Terminal profile</button></li>
+        </ol>
+      </div>
+      <div class="realm__scroll">
+        <article class="story">
+
+          <!-- Stratigraphy → sedaDNA: one scroll sequence (sedaDNA merged 2026-12-22).
+               Each step carries its own data-shape; past.js watches the steps, so the
+               photo → column change and the layer walk still follow the scroll. -->
+          <section class="beat beat--sequence">
+            <div class="beat__text">
+              <div class="beat__group seq__step" data-shape="suspend">
+                <p class="kicker mono">Section 02 · Stratigraphy</p>
+                <h2 class="realm__title" id="past-title" tabindex="-1" data-focus>Time travel</h2>
+                <p class="realm__sub">Reading the past to understand the future</p>
+                <p class="lead" data-claim>Ancient DNA does not only come from bones and teeth—it survives in frozen ground and, most usefully of all, in lake and ocean mud. <button class="ref" type="button" data-ref="kjaer2022 slon2017"></button></p>
+                <p class="past__caption mono">Plate: wet sediment sample</p>
+                <p class="scroll-cue mono" aria-hidden="true">Scroll ↓</p>
+              </div>
+
+              <hr class="beat__divider">
+
+              <!-- sedaDNA: one continuous block (Theda's copy, 2026-12-31; was three
+                   steps: sedaDNA, Superposition, Archive). One long step, its text held
+                   in view (.seq__hold, sticky) so the column still lights up layer by
+                   layer while it scrolls. Both citations stay gated by refs.js. -->
+              <div class="beat__group seq__step seq__step--long" data-shape="core">
+                <div class="seq__hold">
+                  <p class="kicker mono">sedaDNA</p>
+                  <p class="big">A bone captures one moment</p>
+                  <p>A sediment core—a layered column of mud drilled intact from a lake bed—gives you a continuous sequence of sedimentary ancient DNA (sedaDNA).</p>
+                  <p data-claim>Mud keeps DNA safe: genetic fragments stick to clay minerals and settle into oxygen-free mud, shielded from the enzymes that normally break them down. <button class="ref" type="button" data-ref="torti2015"></button></p>
+                  <p>Each layer settles on top of the last, so the deeper you drill, the further back in time you travel—reading like a book with the oldest pages at the bottom.</p>
+                  <p data-claim>A single core shows how an entire living community changed over millennia, in one place, without moving. <button class="ref" type="button" data-ref="corinaldesi2018"></button></p>
+                  <p class="past__hint mono">Select a core horizon to open its record</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Stage 7: DNA damage, one beat; the reader ages the DNA on the rail.
+               Copy: Theda's wording of 2026-12-31.
+               Claims only from dna_aging.md. -->
+          <section class="beat beat--damage" data-shape="damage" data-damage="fresh">
+            <div class="beat__text">
+              <p class="kicker mono">Old or new?</p>
+              <p class="big">How we know ancient DNA is ancient</p>
+              <p class="lead">Time leaves a chemical signature</p>
+              <p class="damage-cue mono">Step through the four stages →</p>
+              <p data-claim>After death, DNA decays in a predictable pattern at the frayed ends of each strand (5′ and 3′): cytosine (C) chemically deaminates to uracil, which sequencers read as T at one end and G → A at the opposite end. <button class="ref" type="button" data-ref="briggs2007 dabney2013"></button></p>
+              <p class="gloss mono">A, C, G, T: the four DNA letters · deaminate: chemical change (C → U) · 5′ / 3′: the two ends of a DNA strand</p>
+              <p data-claim>Line up thousands of short sequenced fragments (reads) and count how often those letter changes appear. In ancient DNA, changes pile up at both ends—forming a distinct “smile” curve when plotted. <button class="ref" type="button" data-ref="briggs2007 jonsson2013"></button></p>
+              <p data-claim>Modern contamination—fresh DNA from living organisms today—lacks this end-damage pattern. <button class="ref" type="button" data-ref="jonsson2013 borry2021"></button></p>
+              <p class="statement" data-claim>Damage is not noise to discard, it is the evidence <button class="ref" type="button" data-ref="dabney2013 borry2021"></button></p>
+              <!-- in the reading column, left, at the end of the story (was absolute, bottom right) -->
+              <a class="travel-go" href="#past/travel">
+                <span>Dive into ancient environments</span>
+                <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+            </div>
+          </section>
+
+        </article>
+      </div>
+
+      <div class="core" role="group" aria-label="Sediment core, youngest layer on top" inert>
+        <div class="core__tube" aria-hidden="true"></div>
+        <!-- depth ticks: only the two ends are named, the ones between carry no age -->
+        <ol class="core__ticks mono" aria-hidden="true">
+          <li>Present</li><li></li><li></li><li></li><li>Ice Age / Base</li>
+        </ol>
+        <ol class="core__layers"></ol>
+        <p class="core__caption mono" aria-hidden="true">Schematic · not to scale</p>
+      </div>
+
+      <section class="travel" data-place="travel" aria-labelledby="travel-title" inert>
+        <p class="travel__journey mono" aria-hidden="true">Tracing stratigraphic horizons</p>
+        <div class="travel__text">
+          <a class="scene__back" href="#past">
+            <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>Return to record</span>
+          </a>
+          <p class="kicker mono">Deep-time synthesis</p>
+          <h2 class="travel__title" id="travel-title" tabindex="-1" data-focus>Microbes form the base</h2>
+          <p class="lead">Eukaryotic lineages layer above</p>
+          <p class="travel__late" data-claim>Microbial lineages predated animals by billions of years and continue to drive global cycles. <button class="ref" type="button" data-ref="mcfallngai2013 falkowski2008"></button></p>
+          <p class="travel__late" data-claim>Host-associated microbiomes often track host phylogeny. <button class="ref" type="button" data-ref="brooks2016"></button></p>
+          <p class="travel__caption travel__late mono">Conceptual diagram · not a timeline · not to scale</p>
+          <!-- the case studies, below the opening framing. Built from
+               js/content/projects.js before refs.js runs, so its claims are gated. -->
+          <section class="projects travel__late" aria-labelledby="projects-title">
+            <h3 class="projects__head mono" id="projects-title">Projects</h3>
+            <ol class="projects__list"></ol>
+          </section>
+          <div class="travel__late">
+            <a class="back back--inline" href="#home">
+              <span class="back__index mono" aria-hidden="true">00 / Index</span>
+              <span class="back__row">
+                <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                <span>Home</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <ol class="travel__layers" aria-label="Conceptual diagram, from the bottom layer up">
+          <li>Microbes</li>
+          <li>Plants &amp; fungi</li>
+          <li>Invertebrates</li>
+          <li>Vertebrates</li>
+        </ol>
+      </section>
+      <a class="back" href="#home">
+        <span class="back__index mono" aria-hidden="true">00 / Index</span>
+        <span class="back__row">
+          <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          <span>Home</span>
+        </span>
+      </a>
+      <p class="stage-label mono" aria-hidden="true">02 / Time travel</p>
+    </section>
+  </div>
+
+  <nav class="menu" aria-label="Sections">
+    <ol>
+      <li><a href="#home"     data-go="home"><span class="menu__label">Home</span><span class="menu__dot" aria-hidden="true"></span></a></li>
+      <li><a href="#microbes" data-go="microbes"><span class="menu__label">Microbes</span><span class="menu__dot" aria-hidden="true"></span></a></li>
+      <li><a href="#past"     data-go="past"><span class="menu__label">Past</span><span class="menu__dot" aria-hidden="true"></span></a></li>
+    </ol>
+  </nav>
+
+  <aside class="refcard" id="refcard" aria-live="polite" aria-label="Reference">
+    <button class="refcard__close" type="button" aria-label="Close reference">×</button>
+    <div class="refcard__body" id="refcard-body"></div>
+    <p class="refcard__status mono" id="refcard-status"></p>
+  </aside>
+
+  <!-- "Theda" on the starting page. Facts only from projects/my_website/me/ (CV and outreach PDFs).
+       The PDFs in assets/docs/ are copies of that folder: replace both together. -->
+  <dialog class="about" id="about" aria-labelledby="about-title">
+    <button class="about__close" type="button" aria-label="Close">×</button>
+    <p class="kicker mono">About me</p>
+    <h2 class="about__title" id="about-title" tabindex="-1">Theda UP Bartolomaeus</h2>
+    <!-- EDIT HERE: the short bio -->
+    <p class="about__text">I am a systems biologist and postdoctoral fellow at the University of Oslo, at home both in the lab and in bioinformatics. I study microbial communities, from modern environments to sedimentary ancient DNA (sedaDNA).</p>
+    <p class="about__text">My project MELT looks at microbial evolution and the legacy of ancient climate change.</p>
+    <ul class="about__list">
+      <li class="about__row">
+        <div>
+          <h3 class="about__label">Curriculum Vitae</h3>
+          <p class="about__desc">Education, positions, talks and awards. <span class="mono">PDF · 61 KB</span></p>
+        </div>
+        <p class="about__actions mono">
+          <a href="assets/docs/TUPB_CV_2026-12.pdf" target="_blank" rel="noopener" aria-label="View CV (opens in a new tab)">View</a>
+          <a href="assets/docs/TUPB_CV_2026-12.pdf" download aria-label="Download CV">Download</a>
+        </p>
+      </li>
+      <li class="about__row">
+        <div>
+          <h3 class="about__label">Publications</h3>
+          <p class="about__desc">Journal articles and preprints. <span class="mono">PDF · 90 KB</span></p>
+        </div>
+        <p class="about__actions mono">
+          <a href="assets/docs/TUPB_Publication_2026-12.pdf" target="_blank" rel="noopener" aria-label="View Publications (opens in a new tab)">View</a>
+          <a href="assets/docs/TUPB_Publication_2026-12.pdf" download aria-label="Download Publications">Download</a>
+        </p>
+      </li>
+      <li class="about__row">
+        <div>
+          <h3 class="about__label">Public outreach</h3>
+          <p class="about__desc">Talks, podcasts and teaching. <span class="mono">PDF · 39 KB</span></p>
+        </div>
+        <p class="about__actions mono">
+          <a href="assets/docs/TUPB_PublicOut_2026-12.pdf" target="_blank" rel="noopener" aria-label="View Public outreach (opens in a new tab)">View</a>
+          <a href="assets/docs/TUPB_PublicOut_2026-12.pdf" download aria-label="Download Public outreach">Download</a>
+        </p>
+      </li>
+    </ul>
+  </dialog>
+
+  <dialog class="book" id="book" aria-labelledby="book-title">
+    <div class="book__spread">
+      <div class="book__side" aria-hidden="true">
+        <p class="book__side-head mono">Horizon index</p>
+        <ol class="book__mini"></ol>
+        <p class="book__side-note mono"></p>
+      </div>
+      <article class="book__page">
+        <p class="book__count mono"></p>
+        <h3 class="book__title" id="book-title" tabindex="-1"></h3>
+        <div class="book__body"></div>
+        <ol class="book__notes"></ol>
+      </article>
+    </div>
+    <div class="book__nav">
+      <button class="book__turn" type="button" data-turn="-1">
+        <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span>Previous</span>
+      </button>
+      <button class="book__turn" type="button" data-turn="1">
+        <span>Next</span>
+        <svg class="hint__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <button class="book__close" type="button" aria-label="Close the book">×</button>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">This publication renders its visual field with JavaScript; text remains accessible without it.</p>
+  </noscript>
 </body>
 </html>

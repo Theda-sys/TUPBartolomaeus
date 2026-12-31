@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "about": "Pages of the sediment book (stage 6), in reading order: oldest first. \"layer\": true puts a page on the sediment column (the column shows them youngest on top). Built 2026-12-18.",
+    "placeholders": "No note in literature/paper_support/ supports any page yet (decision 5, TODO.md), so every page has status \"placeholder\" and shows only its title and \"Page coming\".",
+    "how_to_fill": "Add paragraphs as {\"text\": \"...\", \"refs\": [\"key\"]} with keys from references.json, then set status to \"ready\". A paragraph whose keys are unknown or blocked is hidden, as everywhere on the site. A sentence that makes no claim needs {\"text\": \"...\", \"claim\": false}.",
+    "status_values": "placeholder = title only, marked 'Page coming'. ready = paragraphs are shown."
+  },
+
+  "pages": [
+    { "id": "ice-age",           "title": "Ice age",                "layer": true,  "status": "placeholder", "paragraphs": [] },
+    { "id": "humans-arrive",     "title": "Humans arrive",          "layer": true,  "status": "placeholder", "paragraphs": [] },
+    { "id": "farming",           "title": "Humans start farming",   "layer": true,  "status": "placeholder", "paragraphs": [] },
+    { "id": "industrialisation", "title": "Industrialisation",      "layer": true,  "status": "placeholder", "paragraphs": [] },
+    { "id": "droughts",          "title": "Droughts",               "layer": false, "status": "placeholder", "paragraphs": [] },
+    { "id": "floods",            "title": "Floods",                 "layer": false, "status": "placeholder", "paragraphs": [] },
+    { "id": "microbes-respond",  "title": "The microbes' response", "layer": false, "status": "placeholder", "paragraphs": [] }
+  ]
+}

@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Project parts on #past/travel: the clickable heading and the panel on the
+   right (js/scenes/parts.js), with the isolation drawing (isolation.js) below.
+   Wide: a panel on the right, where the network stack stands. Narrow
+   (≤900px): a band on top, like the DNA figure (damage.css).
+   ========================================================================== */
+
+/* --- the part's heading is the button ----------------------------------------- */
+.projects .project__heading { margin: 0; font-weight: 400; }
+.project__open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project__open > span { display: block; }
+/* the whole heading is clickable; this small plate shows it (no underline on the title) */
+.projects .project__cue {
+  width: fit-content; padding: 6px 10px;
+  border: 1px solid rgba(247, 245, 240, .14); border-radius: 2px; background: rgba(14, 17, 20, .55);
+  color: var(--bone); font-size: 10px; letter-spacing: .14em; line-height: 1.4; text-shadow: none;
+  transition: background-color 280ms cubic-bezier(.22, 1, .36, 1), border-color 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.project__open:hover .project__cue, .project__open:focus-visible .project__cue, .project__open[aria-expanded="true"] .project__cue { background: rgba(17, 75, 64, .35); border-color: var(--teal-text); }
+.project__open:focus-visible { outline: 1px solid var(--teal-text); outline-offset: 6px; border-radius: 2px; }
+.project__cue::after { content: attr(data-open) ' →'; }
+.project__open[aria-expanded="true"] .project__cue::after { content: 'Close ×'; }
+.projects .project__details { margin-top: 18px; }
+
+/* --- the panel ------------------------------------------------------------------ */
+.travel__layers { transition: opacity 400ms var(--ease); }
+.travel.is-part .travel__layers { opacity: 0; }
+
+.part-panel {
+  position: absolute;
+  top: calc(var(--frame) * 2 + 66px);      /* below the Home plate (.back in base.css) */
+  bottom: var(--frame);
+  left: calc(var(--gut) * 2 + min(30rem, 40vw));
+  right: var(--frame);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 52px 24px 24px;             /* top: the Close tag */
+  background: rgba(6, 7, 9, .3);      /* the lake photo shows through. Higher = darker, easier to read */
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 400ms var(--ease), visibility 0s linear 400ms;
+}
+.part-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 600ms var(--ease), visibility 0s; }
+
+.part__svg { display: block; flex: 0 1 auto; width: 100%; max-width: 760px; height: auto; min-height: 0; border-radius: 2px; }
+.part__line { margin: 0; min-height: 3em; max-width: 34rem; color: rgba(247, 245, 240, .9); line-height: 1.5; text-align: center; }
+.part__caption { margin: 0; color: rgba(247, 245, 240, .75); font-size: 10px; }
+.part__line, .part__caption { text-shadow: 0 0 10px rgba(0, 0, 0, .9); }
+
+.part__caption a { color: inherit; text-decoration-color: var(--teal-text); text-underline-offset: 3px; pointer-events: auto; }
+
+/* a still image (Part 02) */
+.part__plate { display: block; flex: 0 1 auto; min-height: 0; max-width: 100%; width: auto; height: auto; object-fit: contain; border-radius: 2px; }
+
+/* the photo behind it (#backdrop, index.html) */
+.backdrop__img[data-place="jossavannet"] { object-position: 45% 50%; filter: brightness(.68) saturate(.85); }   /* higher = more photo, but the labels get harder to read */
+
+/* the steps and the Close tag: hairline plates, as on the DNA panel (damage.css) */
+.part__steps { flex: none; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.part__step, .part__close {
+  background: rgba(14, 17, 20, .55);
+  border: 1px solid rgba(247, 245, 240, .14);
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 280ms cubic-bezier(.22, 1, .36, 1), border-color 280ms cubic-bezier(.22, 1, .36, 1), color 280ms ease;
+}
+.part__step { padding: 8px 12px; color: rgba(247, 245, 240, .75); letter-spacing: .08em; }
+.part__close { position: absolute; z-index: 1; top: 12px; right: 12px; padding: 6px 10px; color: var(--bone); letter-spacing: .14em; }
+.part__step:hover, .part__close:hover { border-color: rgba(107, 184, 166, .6); color: var(--bone); }
+.part__step.is-here { background: rgba(17, 75, 64, .55); border-color: var(--teal-text); color: var(--bone); }
+.part__step:focus-visible, .part__close:focus-visible { outline: 1px solid var(--teal-text); outline-offset: 3px; }
+
+/* --- the picture ------------------------------------------------------------------ */
+.iso-solid { opacity: .6; }                                    /* the drawing over the photo. Lower = more photo */
+.iso-land { transition: transform 1800ms var(--ease); }        /* the land rises, the sea stays */
+.part-panel[data-phase="1"] .iso-land { transform: translateY(-26px); }   /* sill just under sea level */
+.part-panel[data-phase="2"] .iso-land { transform: translateY(-70px); }   /* sill above it */
+.iso-fade { opacity: 0; transition: opacity 500ms var(--ease); }
+.iso-fade.is-on { opacity: 1; transition: opacity 900ms var(--ease) 700ms; }
+
+.iso-sea    { fill: #114B40; }
+.iso-stop   { stop-color: #3F8573; }
+.iso-lake   { fill: #A6CFC2; }
+.iso-ground { fill: #14181D; stroke: rgba(247, 245, 240, .35); stroke-width: 1.2; }
+.iso-dep--marine   { fill: #46585C; }
+.iso-dep--brackish { fill: #7D776C; }
+.iso-dep--fresh    { fill: #BDB09A; }
+.iso-contact { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 5 4; }
+.iso-core   { fill: rgba(0, 0, 0, .25); stroke: #000; stroke-width: 1.5; }
+.iso-level  { stroke: rgba(247, 245, 240, .5); stroke-width: 1; stroke-dasharray: 3 4; }
+.iso-rise path { fill: none; stroke: rgba(247, 245, 240, .75); stroke-width: 1.4; }
+
+.iso-text { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; fill: rgba(247, 245, 240, .92); paint-order: stroke; stroke: rgba(0, 0, 0, .55); stroke-width: 3px; stroke-linejoin: round; }
+.iso-text.t-ink   { fill: var(--bone); }
+.iso-text.t-dark  { fill: #0B1517; stroke: none; }
+.iso-text.t-amber { fill: var(--amber); }
+
+/* --- the farming sequence (js/scenes/farming.js) ------------------------------------ */
+/* fine ink: 0.9 to 1.1 px on screen at any size, one warm bone; the many small
+   lines (furrows, ripples, thatch) are fainter so they stay in the background */
+.farm-hill, .farm-lake, .farm-solid, .farm-line, .farm-thin, .farm-door, .farm-field, .farm-furrow, .soil-link { vector-effect: non-scaling-stroke; }
+.farm-hill   { fill: #0B0E11; stroke: rgba(247, 245, 240, .4); stroke-width: .9; }
+.farm-ground { fill: #0A0D0F; }
+.farm-lake   { fill: rgba(17, 75, 64, .45); stroke: #6BB8A6; stroke-width: 1.1; }
+.farm-solid  { fill: #12171A; stroke: rgba(247, 245, 240, .72); stroke-width: 1; stroke-linejoin: round; }
+.farm-line   { fill: none; stroke: rgba(247, 245, 240, .72); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.farm-thin   { fill: none; stroke: rgba(247, 245, 240, .42); stroke-width: .9; stroke-linecap: round; }
+.farm-ink    { fill: rgba(247, 245, 240, .85); }
+.farm-door   { fill: #000; stroke: rgba(247, 245, 240, .72); stroke-width: .9; }
+.farm-field  { fill: #1C201D; stroke: rgba(247, 245, 240, .72); stroke-width: 1; }
+.farm-field.is-b { fill: #2A2A24; }
+.farm-furrow { fill: none; stroke: rgba(247, 245, 240, .42); stroke-width: .9; }
+
+/* the cut through the soil, under the front edge (not data, see farming.js) */
+.soil-band { fill: #0E1114; }
+.soil-link { fill: none; stroke: rgba(107, 184, 166, .38); stroke-width: .6; }
+.soil-dot  { fill: rgba(247, 245, 240, .7); transition: transform 1300ms var(--ease); }
+.soil-dot.is-green { fill: #6BB8A6; }
+
+@media (max-width: 900px) {
+  .part-panel {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    height: 44vh;
+    gap: 4px;
+    padding: 60px 12px 8px;           /* top: the Home plate and the Close tag */
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  .part__line { min-height: 2.6em; font-size: 12px; line-height: 1.3; }
+  .part__caption { display: block; font-size: 9px; }
+  .part__steps { flex-wrap: nowrap; gap: 4px; }
+  .part__step { padding: 6px 5px; font-size: 8.5px; letter-spacing: 0; }
+  .part__close { top: var(--frame); right: var(--frame); }
+  .travel.is-part ~ .stage-label { display: none; }      /* the Close tag sits there */
+  .iso-text { font-size: 18px; letter-spacing: 0; }
+  .farm-hill, .farm-lake, .farm-solid, .farm-line, .farm-thin, .farm-door, .farm-field, .farm-furrow, .soil-link { vector-effect: none; }      /* small picture: the lines shrink with it */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part-panel, .part-panel.is-open, .travel__layers { transition: opacity 200ms linear, visibility 0s; }
+  .iso-land, .iso-fade, .iso-fade.is-on, .part__step, .part__close, .projects .project__cue, .soil-dot { transition: none; }
+}

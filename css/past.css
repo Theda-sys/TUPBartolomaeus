@@ -1,0 +1,187 @@
+/* timeline rail — the project's parts, top right of the visual stage.
+   Extensible: built from js/content/projects.js (one entry per part, via
+   js/scenes/projects.js); the list grows downwards.
+   It steps aside while the damage figure (.is-damage) or the travel stack
+   (.is-travel) use that corner. Hidden at <= 900px (no room). */
+.timeline-rail {
+  position: absolute;
+  top: calc(var(--gut) + 8px);
+  right: calc(var(--gut) + 28px);
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease);
+}
+.realm--past.is-damage .timeline-rail,
+.realm--past.is-travel .timeline-rail { opacity: 0; }
+.timeline-rail__parts {
+  margin: 0;
+  padding: 2px 16px 2px 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  border-right: 1px solid var(--hairline);
+}
+.timeline-rail__part {
+  position: relative;
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: .75;
+}
+.timeline-rail__part::after {              /* the tick on the rail line */
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  width: 7px; height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid rgba(247, 245, 240, .4);
+}
+.timeline-rail__part.is-active { color: var(--amber); opacity: 1; }
+.timeline-rail__part.is-active::after { background: var(--amber); border-color: var(--amber); }
+.timeline-rail__part.is-soon { opacity: .45; }
+
+/* Stratigraphy → sedaDNA: one beat, two steps (sedaDNA, Superposition and
+   Archive merged into one sedaDNA block on 2026-12-22). Each step keeps
+   about a screen of scroll so the shape change and the layer walk have
+   room; the teal reading line runs through both. */
+.beat--sequence .seq__step {
+  min-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.beat--sequence .beat__divider { margin: 8px 0; }
+
+/* the merged sedaDNA step: past.js walks the column's layers across this
+   step's scroll, so it is long (one 72vh step would squeeze the walk into
+   ~0.2 screens). Its text holds in view meanwhile. Higher min-height = a
+   slower walk; higher top = the held text sits lower. */
+.beat--sequence .seq__step--long { min-height: 170vh; justify-content: flex-start; }
+.seq__hold { position: sticky; top: 24vh; }
+
+.realm--past .beat__text { max-width: 30rem; }
+/* hierarchy by size only: light headlines, never bold */
+.realm--past .realm__title, .realm--past .big, .realm--past .statement { font-weight: 300; }
+.realm--past .beat .realm__title { margin-bottom: 8px; }
+.realm--past .beat__text .realm__sub { margin: 0 0 24px; color: var(--teal-text); }
+.realm--past .beat__text .past__caption { margin-top: 16px; color: var(--muted); font-size: 10px; }
+.realm--past .beat__text .past__hint { margin-top: 22px; color: var(--bone); }
+.realm--past .beat__text .damage-cue { margin-top: 18px; color: var(--amber); font-size: 11px; letter-spacing: .1em; }
+
+.backdrop__img[data-place="mud"] { object-position: 50% 55%; }
+.backdrop__img[data-place="mud"] { filter: grayscale(65%) contrast(1.05); }
+.backdrop__img[data-place="mud"].is-on { opacity: .24; }   /* as quiet as the starting page (--home-photo) */
+.backdrop.is-mud::before { opacity: 1; }                   /* and its charcoal vignette (home.css); set by past.js */
+
+.core {
+  position: absolute;
+  z-index: 2;
+  top: max(15%, calc(var(--frame) * 2 + 70px));      /* clear of the Home plate */
+  bottom: 14%;
+  left: 63%;
+  width: clamp(110px, 11vw, 176px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 900ms var(--ease), visibility 0s linear 900ms;
+}
+.core.is-on { opacity: 1; visibility: visible; transition: opacity 1200ms var(--ease) 600ms, visibility 0s; }
+
+.core__tube {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(247, 245, 240, .24);
+  background: rgba(14, 17, 20, .55);
+  pointer-events: none;
+}
+.core__layers { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.core__layers li { flex: 1; display: flex; }
+.core__layer {
+  flex: 1; position: relative; margin: 0; padding: 0; background: transparent; border: 0;
+  border-top: 1px solid rgba(247, 245, 240, .12); cursor: pointer; pointer-events: auto;
+  transition: background-color 400ms ease;
+}
+.core__layers li:first-child .core__layer { border-top: 0; }
+.core__layer:hover, .core__layer:focus-visible { background: rgba(17, 75, 64, .35); }
+.core__layer.is-here { background: rgba(17, 75, 64, .2); }
+
+.core__label {
+  position: absolute; left: calc(100% + 18px); top: 50%; transform: translateY(-50%);
+  white-space: nowrap; color: var(--muted); font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+}
+.core__label::before {
+  content: ''; position: absolute; right: calc(100% + 6px); top: 50%; width: 10px; height: 1px; background: currentColor; opacity: .6;
+}
+.core__layer.is-here .core__label { color: var(--teal-text); }
+
+/* depth ticks on the left edge, one at every layer boundary */
+.core__ticks {
+  position: absolute; right: 100%; top: 0; bottom: 0; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: #8E8D82; font-size: 9.5px; white-space: nowrap; pointer-events: none;
+}
+.core__ticks li { position: relative; height: 0; padding-right: 18px; line-height: 0; text-align: right; }
+.core__ticks li::after { content: ''; position: absolute; right: 0; top: 0; width: 6px; height: 1px; background: rgba(247, 245, 240, .3); }
+.core__ticks li:first-child::after, .core__ticks li:last-child::after { width: 12px; }
+.core__caption { position: absolute; left: 50%; top: calc(100% + 16px); transform: translateX(-50%); margin: 0; white-space: nowrap; font-size: 10px; color: rgba(156, 155, 143, .7); }
+
+/* Book panel — right-side, non-centered, so the core stays visible */
+.book {
+  position: fixed; right: 0; top: 0;
+  width: min(520px, 50vw); height: 100vh;
+  margin: 0; padding: 0;
+  border: 0; border-left: 1px solid var(--hairline);
+  border-radius: 0;
+  background: var(--charcoal); color: var(--bone);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, .55); overflow: hidden;
+  opacity: 0; transform: translateX(24px);
+  transition: opacity 400ms var(--ease), transform 500ms var(--ease);
+}
+.book[open] { display: flex; flex-direction: column; }
+.book.is-on { opacity: 1; transform: none; }
+.book::backdrop { background: rgba(0, 0, 0, .35); }
+.book__spread { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px 1fr; }
+.book__side { padding: 30px 22px; border-right: 1px solid rgba(247, 245, 240, .08); background: rgba(0, 0, 0, .18); }
+.book__side-head { margin: 0 0 16px; color: var(--muted); font-size: 10px; }
+.book__mini { width: 46px; height: 220px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid rgba(247, 245, 240, .22); overflow: hidden; }
+.book__mini li { flex: 1; border-top: 1px solid rgba(247, 245, 240, .12); }
+.book__mini li:first-child { border-top: 0; }
+.book__mini li.is-here { background: rgba(107, 184, 166, .45); }
+.book__side-note { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.book__page { padding: 34px 40px 22px; overflow-y: auto; transition: opacity 220ms ease; }
+.book__page.is-turning { opacity: 0; }
+.book__count { margin: 0 0 14px; color: var(--muted); }
+.book__title { margin: 0 0 18px; font-family: var(--f-head); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -.02em; line-height: 1.14; }
+.book__body p { margin: 0 0 12px; color: rgba(247, 245, 240, .88); max-width: 36rem; }
+.book__body sup { margin-left: 2px; color: var(--teal-text); font-family: var(--f-mono); font-size: 10px; line-height: 0; }
+.book__body .book__marker { margin: -6px 0 18px; color: var(--teal-text); font-size: 10px; }   /* "Layer 2 of 4 · counted from the base" */
+.book__notes { margin: 18px 0 0; padding: 12px 0 0 18px; border-top: 1px solid rgba(247, 245, 240, .1); color: var(--muted); font-size: 12px; }
+.book__notes:empty { display: none; }
+.book__nav { display: flex; justify-content: space-between; padding: 10px 22px 14px; border-top: 1px solid rgba(247, 245, 240, .08); }
+.book__turn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 6px; background: none; border: 0; color: var(--muted); font-family: var(--f-head); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.book__turn:hover:not(:disabled) { color: var(--bone); }
+.book__turn:disabled { opacity: .3; cursor: default; }
+.book__close { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .timeline-rail { display: none; }
+  .beat--sequence .seq__step { min-height: 45vh; }   /* the reading area is the lower 56vh here (also the long step) */
+  .seq__hold { position: static; }                   /* too little height to hold the text in view */
+  .realm--past .beat { padding-right: calc(var(--gut) + 64px); }
+  .realm--past .beat__text { max-width: none; }
+  .core { left: auto; right: 24px; width: 40px; top: 58px; bottom: auto; height: calc(44vh - 74px); }
+  .core__label { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .core__ticks, .core__caption { display: none; }
+  .book { width: min(480px, 90vw); }
+  .book__spread { grid-template-columns: 1fr; }
+  .book__side { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-rail { transition: opacity 300ms linear; }   /* no slow fade, same as .hint in base.css */
+}
+.timeline-rail { display: none; }   /* Parts rail hidden 2026-12-29 at Theda's request */

@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Stage 8: travel back in time (#past/travel)
+   The button sits in the reading column (left), at the end of the story's
+   last beat, and fades in once that beat is reached (.is-end). It was
+   absolute at the bottom right until 2026-12-22. Travelling (.is-travel):
+   the story fades, the
+   journey line shows while the column lights up (.is-journey), then the
+   stack builds (.is-built, js/scenes/travel.js) with its text and labels.
+   Wide: text on the left, stack on the right. Narrow (≤900px, WIDE_MIN in
+   travel.js): stack on top, text at the bottom.
+   The text column scrolls: the opening framing first, then the project
+   parts (.projects, js/scenes/projects.js), then the way home.
+   The back link reuses .scene__back (scenes.css), the way home .back (base.css).
+   ========================================================================== */
+
+/* --- the story steps aside while travelling --------------------------------- */
+.realm--past .realm__scroll { transition: opacity 800ms var(--ease); }
+.realm--past.is-travel .realm__scroll { opacity: 0; visibility: hidden; transition: opacity 800ms var(--ease), visibility 0s linear 800ms; }
+
+/* --- "Dive into ancient environments" (left, in the reading column; was "Reconstruct deep time") --- */
+.travel-go {
+  margin-top: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 13px 22px;
+  background: rgba(14, 17, 20, .55);
+  border: 1px solid rgba(247, 245, 240, .16);
+  border-radius: 2px;
+  color: var(--bone);
+  font-family: var(--f-head);
+  font-size: 15px;
+  line-height: 1.3;
+  text-decoration: none;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 900ms var(--ease), transform 900ms var(--ease), visibility 0s linear 900ms,
+              background-color 280ms cubic-bezier(.22, 1, .36, 1), border-color 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.realm--past.is-end .travel-go { opacity: 1; visibility: visible; transform: none; transition-delay: 600ms, 600ms, 0s, 0s, 0s; }
+.realm--past.is-travel .travel-go { opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 800ms, 0s, 0s; }
+.travel-go:hover, .travel-go:focus-visible { background: rgba(17, 75, 64, .35); border-color: var(--teal-text); }
+.travel-go .hint__arrow { color: var(--teal-text); transition: transform 280ms cubic-bezier(.22, 1, .36, 1); }
+.travel-go:hover .hint__arrow, .travel-go:focus-visible .hint__arrow { transform: translateY(4px); }
+
+/* --- the travel layer ------------------------------------------------------ */
+.travel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+}
+.realm--past.is-travel .travel { visibility: visible; }
+
+/* the journey: one quiet line while the column lights up */
+.travel__journey {
+  position: absolute;
+  left: var(--gut);
+  top: 50%;
+  margin: 0;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.travel.is-journey .travel__journey { opacity: 1; transition-delay: 500ms; }
+
+/* the text: the brief's two lines first, the sources, the projects and the
+   way home later. Its own scroller (was centred, top 50%, not scrollable):
+   top clears the brand bar, like .beat's top padding. nav.js atTop() reads
+   its scrollTop, so a wheel-up inside it scrolls before it leaves. */
+.travel__text {
+  position: absolute;
+  left: var(--gut);
+  top: calc(var(--gut) + 56px);
+  bottom: var(--gut);
+  width: min(30rem, 40vw);
+  padding-right: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(247, 245, 240, .18) transparent;
+  pointer-events: auto;
+  text-shadow: 0 0 16px rgba(0, 0, 0, .9);
+}
+.travel__text > * {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1200ms var(--ease), visibility 0s linear 1200ms;
+}
+.travel.is-built .travel__text > *            { opacity: 1; visibility: visible; transition: opacity 700ms var(--ease) 150ms, visibility 0s; }
+.travel.is-built .travel__text > .travel__late { transition-delay: 600ms, 0s; }   /* was 4200ms, left over from the old 6.5 s build-up (BUILD_S in travel.js is 2 s now) */
+
+.travel__title {
+  margin: 0 0 12px;
+  font-family: var(--f-head);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+.travel__text p { margin: 0 0 14px; color: rgba(247, 245, 240, .88); }
+.travel__text .travel__caption { margin: 22px 0 0; color: rgba(156, 155, 143, .8); font-size: 10px; }
+
+/* the project parts (from js/content/projects.js). Teal line per part like
+   .beat__text; amber only on the active part's label, as on the rail. */
+.projects { margin: 40px 0 34px; padding-top: 24px; border-top: 1px solid var(--hairline); }
+.projects .projects__head { margin: 0 0 22px; color: var(--muted); font-size: 10px; font-weight: 400; }
+.projects .projects__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px; }
+.projects .project { padding-left: 16px; border-left: 2px solid rgba(17, 75, 64, .9); }
+.projects .project.is-upcoming { border-left-color: rgba(247, 245, 240, .12); opacity: .6; }
+.projects .project__part { margin: 0 0 10px; color: var(--teal-text); font-size: 10px; }
+.projects .project.is-active .project__part { color: var(--amber); }
+.projects .project__title {
+  margin: 0 0 6px;
+  font-family: var(--f-head);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.2;
+}
+.projects .project__subtitle { margin: 0 0 14px; color: var(--teal-text); font-weight: 400; line-height: 1.4; }
+.projects .project__label { margin: 18px 0 6px; color: var(--muted); font-size: 10px; }
+.projects .project__status,
+.projects .project__pending { margin: 0; color: var(--muted); font-size: 10px; }
+.projects .project__results { margin: 0; padding-left: 18px; }
+.projects .project__result { margin: 0 0 8px; color: rgba(247, 245, 240, .88); }
+
+/* the layer names sit on their layers (positions from travel.js) */
+.travel__layers { margin: 0; padding: 0; list-style: none; }
+.travel__layers li {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--bone);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px #000, 0 0 4px #000;
+  padding: 5px 10px;                                /* dark plate: keeps the word readable on the strong network */
+  border-radius: 4px;
+  background: rgba(6, 7, 9, .78);
+  opacity: 0;
+  transition: opacity 700ms var(--ease);            /* the delay per layer is set by travel.js */
+}
+.travel.is-built .travel__layers li { opacity: 1; }
+
+/* reduced motion, or a resize: everything at once */
+.travel.is-instant .travel__text > *,
+.travel.is-instant .travel__layers li { transition-delay: 0s !important; }
+
+/* --- narrow screens: stack on top, text at the bottom ----------------------- */
+@media (max-width: 900px) {
+  /* the button is in the column now, so the old 110px bottom room is gone */
+  .travel-go { padding: 12px 18px; }
+  .travel__journey { top: auto; bottom: 30%; }
+  /* below the stack (top 9–45vh, travel.js) and the brand bar (ends at 44vh) */
+  .travel__text {
+    top: 46vh;
+    bottom: calc(var(--gut) + 12px);
+    right: var(--gut);
+    width: auto;
+    padding-right: 6px;
+  }
+  .travel__title { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .travel__text p { font-size: 15px; margin-bottom: 10px; }
+}
+
+/* --- reduced motion: quick fades, no sliding --------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .travel-go { transform: none; transition-duration: 200ms; }
+  .travel-go .hint__arrow { transition: none; transform: none !important; }
+  .travel__text > *, .travel__layers li, .realm--past .realm__scroll { transition-duration: 200ms !important; transition-delay: 0s !important; }
+}

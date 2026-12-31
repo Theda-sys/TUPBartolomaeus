@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Stage 7: DNA damage, a two-part schematic (DOWN, after the sediment column)
+   Wide: a panel on the right, the picture on top and the four presets in a row
+   under it. Narrow (≤900px): the same as a band on top. Drawn and driven by
+   js/scenes/damage.js; font sizes inside the picture are SVG units.
+   ========================================================================== */
+
+.damage {
+  position: absolute;
+  top: calc(var(--frame) * 2 + 66px);        /* below the Home plate (.back in base.css) */
+  bottom: var(--frame);
+  left: calc(min(46vw, 660px) + var(--frame));
+  right: var(--frame);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: rgba(14, 17, 20, .92);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms var(--ease), visibility 0s linear 600ms;
+}
+.damage.is-on { opacity: 1; visibility: visible; transition: opacity 1000ms var(--ease) 250ms, visibility 0s; }
+
+.damage__stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.damage__svg { display: block; flex: 0 1 auto; width: 100%; max-width: 680px; height: auto; min-height: 0; max-height: calc(100% - 40px); }      /* room for the caption, also on two lines */
+.damage__caption { margin: 0; color: var(--muted); font-size: 10px; text-align: center; }
+
+/* --- the four presets: small plates, as on the starting page ----------------------- */
+.damage__presets { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; pointer-events: auto; }
+.damage__preset {
+  min-height: 36px;
+  padding: 8px 14px;
+  background: rgba(14, 17, 20, .55);
+  border: 1px solid rgba(247, 245, 240, .16);
+  border-radius: 2px;
+  color: #8E8D82;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 280ms cubic-bezier(.22, 1, .36, 1), border-color 280ms cubic-bezier(.22, 1, .36, 1), color 280ms ease;
+}
+.damage__preset:hover, .damage__preset:focus-visible, .damage__preset.is-here { background: rgba(17, 75, 64, .35); border-color: var(--teal-text); color: var(--bone); }
+.damage__preset:focus-visible { outline: 1px solid var(--teal-text); outline-offset: 3px; }
+
+/* --- the picture --------------------------------------------------------------------- */
+.damage .d-panel, .damage .d-rule, .damage .d-gap, .damage .d-axis { fill: none; stroke: rgba(247, 245, 240, .14); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.damage .d-gap  { stroke-dasharray: 2 4; }
+.damage .d-axis { stroke: rgba(247, 245, 240, .32); }
+
+.damage .d-letter { font-family: var(--f-mono); font-size: 13px; font-weight: 400; text-anchor: middle; fill: rgba(247, 245, 240, .42); transition: fill 500ms ease; }
+.damage .d-letter.is-ref { fill: var(--bone); }
+.damage .d-letter.is-open { fill: var(--teal-text); }
+.damage .d-letter.is-damage { fill: var(--amber); }
+.damage .d-box { fill: rgba(217, 119, 36, .16); opacity: 0; transition: opacity 500ms ease; }
+.damage .d-box.is-on { opacity: 1; }
+
+.damage .t-small { font-family: var(--f-mono); font-size: var(--small, 11px); letter-spacing: .02em; fill: var(--muted); }
+.damage .t-small.t-ink { fill: var(--bone); }
+.damage .t-small.t-ancient { fill: var(--amber); }
+
+.damage .d-line { fill: none; stroke-width: 1.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.damage .d-key { stroke: var(--amber); }
+.damage .d-line--modern { stroke: rgba(247, 245, 240, .55); stroke-width: 1; stroke-dasharray: 4 4; }
+.damage .d-stop-low { stop-color: var(--teal-text); }
+.damage .d-stop-high { stop-color: var(--amber); }
+
+/* --- narrow screens: a band on top, above the reading area ------------------------------ */
+@media (max-width: 900px) {
+  .damage {
+    top: 0; bottom: auto; left: 0; right: 0;
+    height: 44vh;
+    gap: 6px;
+    padding: 60px 12px 8px;                   /* top: the Home plate */
+    border-width: 0 0 1px;
+    border-radius: 0;
+    z-index: 4;
+  }
+  .damage__stage { gap: 4px; }
+  .damage__svg { max-height: calc(100% - 18px); }
+  .damage__caption { font-size: 8.5px; letter-spacing: .06em; }
+  .damage__presets { flex-wrap: nowrap; gap: 4px; }
+  .damage__preset { min-height: 30px; padding: 4px 6px; font-size: 8.5px; letter-spacing: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damage, .damage.is-on { transition: opacity 300ms linear, visibility 0s; }
+  .damage__preset, .damage .d-letter, .damage .d-box { transition: none; }
+}

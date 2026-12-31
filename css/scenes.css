@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Stage 5: the four place scenes (Ocean · Soil · Human · Cave & deep rock)
+   Wide screens: text on the left, picture on the right. Narrow (≤900px,
+   must match WIDE_MIN in js/scenes/places.js): picture on top, text below.
+   Photos sit in #backdrop, under the field; the field draws on top of them;
+   the text sits above both.
+   ========================================================================== */
+
+/* --- photo layer, under the field --------------------------------------- */
+#field { z-index: 1; }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.backdrop__img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  opacity: 0;
+  filter: brightness(.45) saturate(.7);           /* dimmer so bone spheres + filaments stay pronounced */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%);
+          mask-image: linear-gradient(to right, transparent 0, #000 40%);
+  transition: opacity 1400ms var(--ease);
+}
+.backdrop__img.is-on { opacity: 1; }
+
+/* starting page: Theda's pixelsort picture, see-through behind the network.
+   Strength, colour and vignette: home.css. The mask fades the left
+   side for the headline and calms the flat block at the right edge. */
+.backdrop__img[data-place="home"] {
+  width: 100%;
+  object-position: 65% 50%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, .35) 35%, #000 55%, #000 80%, rgba(0, 0, 0, .35) 100%);
+          mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, .35) 35%, #000 55%, #000 80%, rgba(0, 0, 0, .35) 100%);
+}
+body.is-home .backdrop__img[data-place="home"] { opacity: var(--home-photo); }
+body.is-arriving.is-home .backdrop__img[data-place="home"] { transition: opacity var(--home-arrive) cubic-bezier(.45, 0, .55, 1); }
+
+/* ink scrim over the active photo so the monochrome network reads on top */
+.backdrop::after {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to right, rgba(6, 7, 9, .88) 0%, rgba(6, 7, 9, .48) 35%, rgba(6, 7, 9, .34) 100%);
+  opacity: 0; pointer-events: none;
+  transition: opacity 1200ms var(--ease);
+}
+body[data-scene] .backdrop::after { opacity: 1; }
+.backdrop__img[data-place="ocean"] { object-position: 50% 30%; filter: brightness(.22) saturate(.45); }
+/* soil + cave ground darker for contrast with the brighter network (2026-12-22):
+   soil was the default brightness(.45) saturate(.7); cave was brightness(.5)
+   on the old filaments photo. The cave photo is now a rust-streaked rock face
+   (cave-rock.jpg): saturate(.55) keeps its orange from competing with the amber
+   used for active states. Higher brightness = more photo, less line contrast. */
+.backdrop__img[data-place="soil"]  { object-position: 50% 62%; filter: brightness(.34) saturate(.6); }   /* more ground, less canopy */
+.backdrop__img[data-place="human"] { filter: brightness(.3) saturate(.5); }
+.backdrop__img[data-place="cave"]  { filter: brightness(.38) saturate(.55); }
+.backdrop__img[data-place="ice"]   { filter: brightness(.34) saturate(.5); }
+
+/* the cave plunge: the image rises from below while it fades in */
+body[data-scene="cave"] .backdrop__img[data-place="cave"].is-on {
+  animation: sink 3.4s var(--ease) 1s both;
+}
+@keyframes sink {
+  from { opacity: 0; transform: translateY(12%); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- the Microbes story and places grid step back while a scene is open -- */
+.realm--microbes .realm__scroll {
+  transition: opacity 600ms var(--ease) 300ms, visibility 0s;
+}
+.realm--microbes.has-scene .realm__scroll {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease), visibility 0s linear 500ms;
+}
+.realm--microbes.has-scene .places {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease), visibility 0s linear 400ms;
+}
+
+/* one left margin for the story and the four habitats; headlines light, never bold */
+.realm--microbes { --side: clamp(24px, 3vw, 40px); }
+.realm--microbes .beat { padding-left: var(--side); }
+.realm--microbes .realm__title, .realm--microbes .big, .realm--microbes .statement, .realm--microbes .scene__title { font-weight: 300; }
+
+/* --- scene layout -------------------------------------------------------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;                                   /* under the Home link (z-index 2) */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms var(--ease), visibility 0s linear 600ms;
+}
+.scene.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1000ms var(--ease) 350ms, visibility 0s;
+}
+
+/* brief calm wash when entering a habitat — the visual stage darkens then lifts */
+.scene.is-entering::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  animation: scene-wash 1.6s var(--ease) forwards;
+}
+@keyframes scene-wash {
+  0%   { background: rgba(0, 0, 0, 0); }
+  35%  { background: rgba(0, 0, 0, .18); }
+  100% { background: rgba(0, 0, 0, 0); }
+}
+.scene__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;                           /* never shifts sideways, so titles cannot be cut off on the left */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+.scene__text {
+  min-height: 100%;
+  padding: calc(var(--gut) + 48px) var(--side) calc(var(--gut) + 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-shadow: 0 0 16px rgba(0, 0, 0, .9);     /* keeps text readable over the lines */
+}
+.scene__text > * { max-width: min(30rem, 40vw); }
+.scene__text p { margin: 0 0 14px; color: rgba(247, 245, 240, .88); }
+.scene__text .kicker { margin-bottom: 16px; color: var(--muted); }
+.scene__title {
+  margin: 0 0 22px;
+  font-family: var(--f-head);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+
+/* "Return to record" on #past/travel; the habitats use .plate (base.css) */
+.scene__back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  color: var(--muted);
+  font-family: var(--f-head);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 300ms ease;
+}
+.scene__back { margin: 0 0 22px -4px; }
+.scene__back:hover, .scene__back:focus-visible { color: var(--bone); }
+
+.scene__text .scene__caption {
+  margin: 4px 0 0;
+  color: rgba(156, 155, 143, .8);
+  font-size: 10px;
+}
+
+/* --- the small-fact card ------------------------------------------------- */
+.factcard {
+  margin: 20px 0 14px;
+  padding: 16px 18px 14px;
+  background: rgba(14, 16, 19, .82);
+  border: 1px solid rgba(247, 245, 240, .12);
+  border-radius: 8px;
+  text-shadow: none;
+}
+.scene__text .factcard__head { margin: 0 0 12px; color: var(--amber); }
+.factcard__list { list-style: none; margin: 0; padding: 0; }
+.fact {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(247, 245, 240, .9);
+}
+.fact:last-child { margin-bottom: 0; }
+.fact strong { font-weight: 400; color: var(--bone); }
+.fact sup, .fact sub { line-height: 0; }
+.fact__gloss {
+  display: block;
+  margin-top: 4px;
+  color: var(--teal-text);
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+/* --- HUMAN: orbit ring pills hidden (health/disease framing only) -------- */
+.orbit { display: none; }
+.scene__text .orbit__hint { display: none; }
+
+/* --- HUMAN: topic switcher (Overview / Immunity / Digestion / Health) ---- */
+.topic-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 8px;
+  flex-wrap: wrap;
+}
+.topic-switch__btn {
+  padding: 5px 10px;
+  background: rgba(14, 16, 19, .6);
+  border: 1px solid rgba(247, 245, 240, .16);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: var(--f-head);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+.topic-switch__btn:hover,
+.topic-switch__btn:focus-visible { color: var(--bone); border-color: rgba(247, 245, 240, .4); }
+.topic-switch__btn.is-active {
+  color: var(--bone);
+  border-color: var(--amber);
+  background: rgba(217, 119, 36, .12);
+}
+
+/* --- HUMAN: stage-side topic triggers at network edges ------------------- */
+.stage-topics {
+  position: absolute;
+  top: 10%;
+  left: 48%;
+  width: 44%;
+  height: 80%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 800ms var(--ease) 600ms;
+}
+.scene[data-place="human"].is-open .stage-topics { opacity: 1; }
+.stage-topic {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  padding: 3px 8px;
+  background: none;
+  border: 1px solid rgba(247, 245, 240, .10);
+  border-radius: 3px;
+  color: rgba(247, 245, 240, .40);
+  font-family: var(--f-head);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 300ms ease, border-color 300ms ease;
+}
+.stage-topic:hover,
+.stage-topic:focus-visible {
+  color: var(--bone);
+  border-color: rgba(247, 245, 240, .30);
+}
+.stage-topic.is-active {
+  color: rgba(247, 245, 240, .65);
+  border-color: rgba(217, 119, 36, .30);
+}
+
+/* --- CAVE: the text glows in after the plunge --------------------------- */
+.scene[data-place="cave"].is-open .glow {
+  animation: glow-in 1.8s var(--ease) both;
+  animation-delay: calc(1.3s + var(--i, 0) * .35s);
+}
+@keyframes glow-in {
+  from { opacity: 0; filter: blur(4px); text-shadow: 0 0 22px rgba(107, 184, 166, .95); }
+  60%  { opacity: 1; filter: none;      text-shadow: 0 0 14px rgba(107, 184, 166, .55); }
+  to   { opacity: 1; filter: none;      text-shadow: 0 0 16px rgba(0, 0, 0, .9); }
+}
+/* the rest of the page steps back a little down here */
+body[data-scene="cave"] .menu { opacity: .5; }
+
+/* --- narrow screens: picture on top, text below --------------------------- */
+@media (max-width: 900px) {
+  .backdrop__img {
+    width: 100%;
+    height: 64%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  }
+  .backdrop__img[data-place="home"] {
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  }
+  .scene__text { justify-content: flex-end; padding-top: 54vh; }
+  .scene__text > * { max-width: none; }
+  .stage-topics { display: none; }
+}
+
+/* --- reduced motion: no plunge, no glow, no wash, quick fades ------------ */
+@media (prefers-reduced-motion: reduce) {
+  .scene { transition: opacity 300ms linear, visibility 0s linear 300ms; }
+  .scene.is-open { transition: opacity 300ms linear, visibility 0s; }
+  .scene.is-entering::before { animation: none; }
+  .backdrop__img { transition: opacity 300ms linear; }
+  body[data-scene="cave"] .backdrop__img[data-place="cave"].is-on { animation: none; }
+  .scene[data-place="cave"].is-open .glow { animation: none; }
+}
